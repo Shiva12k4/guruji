@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Poppins } from "next/font/google";
 import "./globals.css";
+import FloatingDonate from "@/components/FloatingDonate";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-heading",
@@ -15,8 +16,10 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Guruji | Hanuman Bhakt Ashram",
-  description: "Official website of Guruji — blessings, satsang, and yatra.",
+  title: "Shri Ram Maruti Dham | Swami Jagdish Das Ji Maharaj",
+  description:
+    "Official website of Shri Ram Maruti Dham, Upasana Nagar, Varanasi: blessings, satsang, and yatra of Swami Jagdish Das Ji Maharaj.",
+  icons: { icon: "/assets/logo-icon.png" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -25,7 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cormorant.variable} ${poppins.variable} h-full overflow-x-hidden antialiased`}
     >
-      <body className="min-h-full flex flex-col overflow-x-hidden">{children}</body>
+      <body className="min-h-full flex flex-col overflow-x-hidden">{children}
+        <FloatingDonate />
+      </body>
     </html>
   );
 }

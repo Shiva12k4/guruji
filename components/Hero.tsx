@@ -182,7 +182,7 @@ export default function Hero() {
       <img
         ref={gurujiRef}
         src="/assets/guruji-cutout.webp"
-        alt="Guruji"
+        alt="Swami Jagdish Das Ji Maharaj"
         className="absolute left-1/2 bottom-0 h-[46%] -translate-x-1/2 object-contain"
       />
 
@@ -210,7 +210,7 @@ export default function Hero() {
 
       <div className="relative z-10 flex h-full flex-col items-center justify-start pt-28 md:pt-32 px-6 text-center">
         <h1 className="font-heading text-4xl md:text-6xl font-semibold text-gold-100 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
-          Jai Hanuman, Jai Guruji
+          Jai Shri Ram, Jai Hanuman
         </h1>
         <p className="mt-4 max-w-xl font-body text-base md:text-lg text-saffron-100/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">
           Ashirwad, satsang aur seva ke path par aapka swagat hai

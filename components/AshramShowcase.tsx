@@ -66,7 +66,7 @@ export default function AshramShowcase() {
               Hamara Ashram
             </h2>
             <p className="mt-4 font-body text-base leading-relaxed text-saffron-700/90">
-              Shri Ram Maruti Dham, Guruji ka ashram Varanasi mein sthit hai,
+              Shri Ram Maruti Dham, Swami Jagdish Das Ji Maharaj ka ashram Varanasi mein sthit hai,
               jahan har varsh satsang, yagya aur seva karyakram hote hain.
               Aapka is pavitra sthal par swagat hai.
             </p>

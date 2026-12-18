@@ -18,7 +18,7 @@ const YEARS = Array.from(new Set(mahaYagyaData.map((e) => e.year))).sort(
 );
 
 export default function YagyaDataWall() {
-  const [selectedYear, setSelectedYear] = useState<number | "All">("All");
+  const [selectedYear, setSelectedYear] = useState<number | "All">(2026);
   const [selectedState, setSelectedState] = useState<StateCode | "All">("All");
   const sectionRef = useRef<HTMLElement>(null);
   const gridWrapperRef = useRef<HTMLDivElement>(null);
@@ -108,7 +108,7 @@ export default function YagyaDataWall() {
           </h2>
           <p className="mt-2 flex items-center justify-center gap-1.5 font-body text-saffron-700/80">
             <Calendar className="h-4 w-4 text-saffron-500" />
-            Saal ke hisaab se dekhiye, Guruji ke sankalp ki poori yatra
+            Saal ke hisaab se dekhiye, Swami Jagdish Das Ji ke sankalp ki poori yatra
           </p>
         </div>
 

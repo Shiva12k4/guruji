@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
@@ -140,13 +141,13 @@ export default function GuruParichay() {
               in Vrindavan remains a revered site for devotees to this day.
             </p>
 
-            <button
-              type="button"
+            <Link
+              href="/about#devraha-baba"
               className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-saffron-600 px-4 py-2 font-body text-xs font-medium text-white transition-colors hover:bg-saffron-700 lg:mt-6 lg:gap-2 lg:px-7 lg:py-3 lg:text-sm"
             >
               Discover More
               <ArrowRight size={16} />
-            </button>
+            </Link>
           </div>
 
           <div className="hidden lg:flex mx-auto w-full max-w-xs flex-col justify-center rounded-2xl border border-gold-200 bg-gold-50/60 p-6 lg:col-span-3 lg:max-w-none">
@@ -154,8 +155,8 @@ export default function GuruParichay() {
             <p className="mt-2 font-heading text-base italic leading-relaxed text-saffron-800">
               Sant ka sharir to chala jata hai, par unki urja hamesha rehti
               hai.
-              <span className="text-2xl leading-none text-saffron-400">&#10099;</span>
             </p>
+            <span className="mt-1 block text-right font-heading text-3xl leading-none text-saffron-400">&#10099;</span>
             <span className="mt-3 font-body text-xs text-saffron-500">&mdash; Sant Vachan</span>
           </div>
         </div>
@@ -167,9 +168,9 @@ export default function GuruParichay() {
             <p className="mt-2 font-heading text-base italic leading-relaxed text-saffron-800">
               Guru ki kripa se hi jeevan mein sacchi shanti aur disha milti
               hai.
-              <span className="text-2xl leading-none text-saffron-400">&#10099;</span>
             </p>
-            <span className="mt-3 font-body text-xs text-saffron-500">&mdash; Guruji</span>
+            <span className="mt-1 block text-right font-heading text-3xl leading-none text-saffron-400">&#10099;</span>
+            <span className="mt-3 font-body text-xs text-saffron-500">&mdash; Swami Jagdish Das Ji Maharaj</span>
           </div>
 
           <div ref={gurujiTextRef} className="lg:order-2 lg:col-span-5 lg:text-left">
@@ -184,14 +185,14 @@ export default function GuruParichay() {
               <div className="relative aspect-square w-full overflow-hidden rounded-full border-4 border-white shadow-lg">
                 <img
                   src="/assets/guruji-portrait.webp"
-                  alt="Guruji"
+                  alt="Swami Jagdish Das Ji Maharaj"
                   className="h-full w-full object-cover object-[center_25%]"
                 />
               </div>
             </div>
 
             <p className="mt-2 font-body text-xs leading-relaxed text-saffron-700/90 lg:mt-4 lg:text-base">
-              Guruji ne apna jeevan Hanuman bhakti, satsang aur samaj seva ko
+              Swami Jagdish Das Ji Maharaj ne apna jeevan Hanuman bhakti, satsang aur samaj seva ko
               samarpit kiya hai. Varshon ki sadhna aur anubhav ke madhyam se
               unhone hazaaron shraddhaluon ko dharm ke path par agrasar kiya
               hai. Unka jeevan tyaag, karuna aur bhakti ka jeeta jaagta
@@ -202,20 +203,20 @@ export default function GuruParichay() {
               madhyam se logon tak Hanuman ji ka ashirwad pahunchate hain.
             </p>
 
-            <button
-              type="button"
+            <Link
+              href="/about#swami-ji"
               className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-saffron-600 px-4 py-2 font-body text-xs font-medium text-white transition-colors hover:bg-saffron-700 lg:mt-6 lg:gap-2 lg:px-7 lg:py-3 lg:text-sm"
             >
               Discover More
               <ArrowRight size={16} />
-            </button>
+            </Link>
           </div>
 
           <div ref={gurujiImgRef} className="relative mx-auto hidden w-full lg:order-3 lg:block lg:col-span-4">
             <div className="relative aspect-square w-full overflow-hidden rounded-full border-4 border-white shadow-lg">
               <img
                 src="/assets/guruji-portrait.webp"
-                alt="Guruji"
+                alt="Swami Jagdish Das Ji Maharaj"
                 className="h-full w-full object-cover object-[center_25%]"
               />
             </div>

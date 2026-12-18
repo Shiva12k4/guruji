@@ -26,7 +26,7 @@ const EVENTS = [
     time: "5:30 PM – 8:30 PM",
     city: "Mumbai",
     venue: "Shree Ashram Hall, Andheri",
-    title: "Guruji Satsang Sabha",
+    title: "Swami Jagdish Das Ji Satsang Sabha",
     photo: "/assets/parmarth-niketan-ashram.webp",
   },
   {

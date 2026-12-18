@@ -22,37 +22,37 @@ const TESTIMONIALS = [
     name: "Ramesh Chandra Tiwari",
     city: "Varanasi",
     quote:
-      "Guruji ke satsang mein pehli baar gaya tha aur wahan jo shanti mili, wo shabdon mein bayan nahi kar sakta. Unka ashirwad hamesha mehsoos hota hai.",
+      "Swami Jagdish Das Ji ke satsang mein pehli baar gaya tha aur wahan jo shanti mili, wo shabdon mein bayan nahi kar sakta. Unka ashirwad hamesha mehsoos hota hai.",
   },
   {
     name: "Sunita Devi",
     city: "Ghaziabad",
     quote:
-      "Maha Yagya mein participate karne ka avsar mila, poora parivar aaj bhi us anubhav ko yaad karta hai. Guruji ka margdarshan bahut hi seedha aur asardar hai.",
+      "Maha Yagya mein participate karne ka avsar mila, poora parivar aaj bhi us anubhav ko yaad karta hai. Swami Jagdish Das Ji ka margdarshan bahut hi seedha aur asardar hai.",
   },
   {
     name: "Anil Kumar Sharma",
     city: "Jaipur",
     quote:
-      "15 saal se Guruji se juda hua hoon. Unki bataayi hui baatein zindagi ke har mushkil pal mein raah dikhati hain.",
+      "15 saal se Swami Jagdish Das Ji se juda hua hoon. Unki bataayi hui baatein zindagi ke har mushkil pal mein raah dikhati hain.",
   },
   {
     name: "Meena Rathi",
     city: "Mumbai",
     quote:
-      "Hanuman Chalisa path ke karyakram mein shamil hokar jo bhaav jaga, wo mere jeevan ka sabse yaadgar din tha. Dhanyawad Guruji.",
+      "Hanuman Chalisa path ke karyakram mein shamil hokar jo bhaav jaga, wo mere jeevan ka sabse yaadgar din tha. Dhanyawad Swami Jagdish Das Ji.",
   },
   {
     name: "Vijay Prasad Yadav",
     city: "Prayagraj",
     quote:
-      "Magh Mela mein har saal Guruji ke sannidhya mein rehna mera saubhagya hai. Unka aashirwad hamesha sath rehta hai.",
+      "Magh Mela mein har saal Swami Jagdish Das Ji ke sannidhya mein rehna mera saubhagya hai. Unka aashirwad hamesha sath rehta hai.",
   },
   {
     name: "Kavita Singh",
     city: "Lucknow",
     quote:
-      "Ashram mein pehli visit se hi mann ko ek gehri shanti mili. Guruji ke pravachan seedhe dil tak pahunchte hain.",
+      "Ashram mein pehli visit se hi mann ko ek gehri shanti mili. Swami Jagdish Das Ji ke pravachan seedhe dil tak pahunchte hain.",
   },
 ];
 
@@ -186,7 +186,7 @@ export default function Testimonials() {
             Devotees ke Anubhav
           </h2>
           <p className="mx-auto mt-2 max-w-md font-body text-saffron-700/80">
-            Guruji ke satsang aur ashirwad se juday kuch anubhav, unhi ke
+            Swami Jagdish Das Ji ke satsang aur ashirwad se juday kuch anubhav, unhi ke
             shabdon mein
           </p>
         </div>

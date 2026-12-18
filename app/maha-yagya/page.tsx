@@ -3,13 +3,14 @@ import Navbar from "@/components/Navbar";
 import ScrollRefresh from "@/components/ScrollRefresh";
 import MahaYagyaHero from "@/components/mahayagya/MahaYagyaHero";
 import YagyaDataWall from "@/components/mahayagya/YagyaDataWall";
+import PressCoverage from "@/components/mahayagya/PressCoverage";
 import DonationCTA from "@/components/DonationCTA";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Maha Yagya | Guruji",
+  title: "Maha Yagya | Shri Ram Maruti Dham",
   description:
-    "2005 se 2026 tak Guruji dwara sankalpit 151 Shri Maruti Mahayagya ki yatra.",
+    "2005 se 2026 tak Swami Jagdish Das Ji Maharaj dwara sankalpit 151 Shri Maruti Mahayagya ki yatra.",
 };
 
 export default function MahaYagyaPage() {
@@ -19,6 +20,7 @@ export default function MahaYagyaPage() {
       <Navbar />
       <MahaYagyaHero />
       <YagyaDataWall />
+      <PressCoverage />
       <DonationCTA />
       <Footer />
     </main>

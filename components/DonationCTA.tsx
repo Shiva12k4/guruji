@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { BadgeCheck, Heart } from "lucide-react";
 import Container from "./Container";
+import { TAX_80G } from "@/constants/donation";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const AMOUNTS = [501, 1100, 2100];
 
 const STATS = [
   { value: "151", label: "Maha Yagya" },
@@ -19,8 +20,6 @@ export default function DonationCTA() {
   const sectionRef = useRef<HTMLElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const [selectedAmount, setSelectedAmount] = useState(1100);
-
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -110,30 +109,18 @@ export default function DonationCTA() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col items-center gap-4">
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {AMOUNTS.map((amt) => (
-                <button
-                  key={amt}
-                  type="button"
-                  onClick={() => setSelectedAmount(amt)}
-                  className={`rounded-full px-5 py-2 font-body text-sm font-semibold transition-all ${
-                    selectedAmount === amt
-                      ? "bg-white text-saffron-700 shadow-md"
-                      : "border border-gold-200/40 text-gold-100 hover:bg-white/10"
-                  }`}
-                >
-                  &#8377;{amt}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="rounded-full bg-saffron-600 px-9 py-3.5 font-body text-sm font-semibold text-white shadow-md transition-all duration-300 hover:scale-105 hover:bg-saffron-700 hover:shadow-lg"
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <Link
+              href="/donate"
+              className="donate-pulse inline-flex items-center gap-2 rounded-full bg-linear-to-r from-saffron-500 to-saffron-700 px-10 py-4 font-body text-base font-semibold text-white shadow-xl ring-2 ring-gold-300/70 transition-transform duration-300 hover:scale-105"
             >
-              &#8377;{selectedAmount} Donate Now
-            </button>
+              <Heart size={18} className="fill-white" />
+              Donate Now
+            </Link>
+            <span className="inline-flex items-center gap-1 rounded-full bg-gold-100 px-3 py-1 font-body text-xs font-semibold text-saffron-800">
+              <BadgeCheck size={14} />
+              {TAX_80G.label}
+            </span>
           </div>
         </div>
       </Container>

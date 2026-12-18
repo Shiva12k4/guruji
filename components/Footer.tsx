@@ -1,11 +1,12 @@
-import { MapPin, Phone, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { MapPin, Phone, ArrowRight, Heart } from "lucide-react";
 import Container from "./Container";
 
 const LINKS = [
-  { label: "About Us", href: "/#guru-parichay" },
+  { label: "About Us", href: "/about" },
   { label: "Maha Yagya", href: "/maha-yagya" },
-  { label: "Donation", href: "/#donate" },
-  { label: "Videos", href: "/#videos" },
+  { label: "Donate", href: "/donate" },
+  { label: "Videos", href: "/videos" },
   { label: "Gallery", href: "/#gallery" },
 ];
 
@@ -27,9 +28,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-3">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-saffron-600 font-heading text-lg font-semibold text-white shadow-md">
-                G
-              </span>
+              <img
+                src="/assets/logo-160.webp"
+                alt="Shri Ram Maruti Dham Trust logo"
+                width={48}
+                height={48}
+                className="h-12 w-12 rounded-full shadow-md"
+              />
               <h3 className="font-heading text-xl font-semibold text-gold-100">
                 Shri Ram Maruti Dham
               </h3>
@@ -38,6 +43,13 @@ export default function Footer() {
               Hanuman bhakti, satsang aur seva ke madhyam se jeevan mein
               shanti aur ashirwad.
             </p>
+            <Link
+              href="/donate"
+              className="donate-pulse mt-5 inline-flex items-center gap-2 rounded-full bg-linear-to-r from-saffron-500 to-saffron-700 px-6 py-2.5 font-body text-sm font-semibold text-white shadow-lg ring-2 ring-gold-300/70 transition-transform hover:scale-105"
+            >
+              <Heart size={15} className="fill-white" />
+              Donate Now
+            </Link>
           </div>
 
           <div>

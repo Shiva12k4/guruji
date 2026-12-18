@@ -6,10 +6,30 @@ import Container from "./Container";
 
 export default function ContactUs() {
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (sending) return;
+    setSending(true);
+    setError("");
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(fd.entries())),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(result.error || "Kuch galat ho gaya. Dobara koshish karein.");
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Kuch galat ho gaya. Dobara koshish karein.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -87,7 +107,9 @@ export default function ContactUs() {
                     </label>
                     <input
                       type="text"
+                      name="name"
                       required
+                      maxLength={100}
                       placeholder="Aapka naam"
                       className="mt-2 w-full rounded-xl border border-gold-200 bg-white px-4 py-3 font-body text-sm text-saffron-900 placeholder:text-saffron-400 outline-none transition-colors focus:border-saffron-500 focus:ring-2 focus:ring-saffron-200"
                     />
@@ -98,7 +120,9 @@ export default function ContactUs() {
                     </label>
                     <input
                       type="email"
+                      name="email"
                       required
+                      maxLength={150}
                       placeholder="aap@example.com"
                       className="mt-2 w-full rounded-xl border border-gold-200 bg-white px-4 py-3 font-body text-sm text-saffron-900 placeholder:text-saffron-400 outline-none transition-colors focus:border-saffron-500 focus:ring-2 focus:ring-saffron-200"
                     />
@@ -112,6 +136,8 @@ export default function ContactUs() {
                     </label>
                     <input
                       type="tel"
+                      name="phone"
+                      maxLength={30}
                       placeholder="+91 00000 00000"
                       className="mt-2 w-full rounded-xl border border-gold-200 bg-white px-4 py-3 font-body text-sm text-saffron-900 placeholder:text-saffron-400 outline-none transition-colors focus:border-saffron-500 focus:ring-2 focus:ring-saffron-200"
                     />
@@ -122,6 +148,8 @@ export default function ContactUs() {
                     </label>
                     <input
                       type="text"
+                      name="subject"
+                      maxLength={150}
                       placeholder="Satsang, Seva, Yatra..."
                       className="mt-2 w-full rounded-xl border border-gold-200 bg-white px-4 py-3 font-body text-sm text-saffron-900 placeholder:text-saffron-400 outline-none transition-colors focus:border-saffron-500 focus:ring-2 focus:ring-saffron-200"
                     />
@@ -133,18 +161,37 @@ export default function ContactUs() {
                     Message
                   </label>
                   <textarea
+                    name="message"
                     required
+                    maxLength={2000}
                     rows={5}
                     placeholder="Apna sandesh yahan likhein..."
                     className="mt-2 w-full resize-none rounded-xl border border-gold-200 bg-white px-4 py-3 font-body text-sm text-saffron-900 placeholder:text-saffron-400 outline-none transition-colors focus:border-saffron-500 focus:ring-2 focus:ring-saffron-200"
                   />
                 </div>
 
+                {/* Honeypot: hidden from people, bots tend to fill it */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                />
+
+                {error && (
+                  <p role="alert" className="font-body text-sm text-red-600">
+                    {error}
+                  </p>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-saffron-600 px-8 py-3.5 font-body text-sm font-semibold text-white shadow-md transition-colors hover:bg-saffron-700 sm:w-auto"
+                  disabled={sending}
+                  className="w-full disabled:opacity-60 rounded-full bg-saffron-600 px-8 py-3.5 font-body text-sm font-semibold text-white shadow-md transition-colors hover:bg-saffron-700 sm:w-auto"
                 >
-                  Send Message
+                  {sending ? "Bhej rahe hain..." : "Send Message"}
                 </button>
               </form>
             )}

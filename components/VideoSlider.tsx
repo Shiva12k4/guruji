@@ -5,15 +5,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Container from "./Container";
+import { VIDEOS } from "@/constants/videos";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const VIDEOS = [
-  { src: "/assets/homepage-video.mp4", title: "Maha Aarti Darshan" },
-  { src: "/assets/homepage-video2.mp4", title: "Satsang Pravachan" },
-  { src: "/assets/homepage-video3.mp4", title: "Bhajan Sandhya" },
-  { src: "/assets/homepage-video4.mp4", title: "Yatra Jhalkiyaan" },
-];
 
 export default function VideoSlider() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
@@ -118,12 +112,12 @@ export default function VideoSlider() {
               Satsang Videos
             </h2>
             <p className="mt-2 max-w-md font-body text-saffron-700/80">
-              Pravachan, bhajan aur yatra ki jhalkiyaan — dekhiye Guruji ke
+              Pravachan, bhajan aur yatra ki jhalkiyaan — dekhiye Swami Jagdish Das Ji ke
               satsang ke chuninda video.
             </p>
           </div>
           <a
-            href="#"
+            href="/videos"
             className="group mt-2 flex items-center gap-1.5 font-body text-sm font-semibold text-saffron-700 hover:text-saffron-900 sm:mt-0"
           >
             View All Videos
@@ -176,7 +170,7 @@ export default function VideoSlider() {
                       muted
                       loop
                       playsInline
-                      className="h-full w-full object-cover"
+                      className={`h-full w-full ${video.fit === "contain" ? "object-contain" : "object-cover"}`}
                     />
                     <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent" />
                   </div>

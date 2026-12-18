@@ -5,6 +5,7 @@ import GuruParichay from "@/components/GuruParichay";
 import VideoSlider from "@/components/VideoSlider";
 import UpcomingEvents from "@/components/UpcomingEvents";
 import Gallery from "@/components/Gallery";
+import GuruPurnima from "@/components/GuruPurnima";
 import Testimonials from "@/components/Testimonials";
 import DonationCTA from "@/components/DonationCTA";
 import AshramShowcase from "@/components/AshramShowcase";
@@ -21,6 +22,7 @@ export default function Home() {
       <VideoSlider />
       <UpcomingEvents />
       <Gallery />
+      <GuruPurnima />
       <Testimonials />
       <DonationCTA />
       <AshramShowcase />

@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, X, Home, Info, Flame, Video, Heart, Phone } from "lucide-react";
 
 const LINKS = [
-  { label: "Home", href: "/#home", icon: Home },
-  { label: "About Us", href: "/#guru-parichay", icon: Info },
+  { label: "Home", href: "/", icon: Home },
+  { label: "About Us", href: "/about", icon: Info },
   { label: "Maha Yagya", href: "/maha-yagya", icon: Flame },
-  { label: "Videos", href: "/#videos", icon: Video },
+  { label: "Videos", href: "/videos", icon: Video },
 ];
 
 export default function Navbar() {
@@ -51,23 +52,23 @@ export default function Navbar() {
           : "bg-linear-to-b from-black/50 via-black/20 to-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-330 items-center justify-between px-4 py-4 sm:px-6">
-        <a href="/" className="flex items-center gap-2">
+      <nav className="mx-auto flex max-w-330 items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4">
+        <Link href="/" className="flex min-w-0 items-center gap-2">
+          <img
+            src="/assets/logo-160.webp"
+            alt="Shri Ram Maruti Dham Trust logo"
+            width={48}
+            height={48}
+            className="h-11 w-11 flex-none rounded-full shadow-md sm:h-12 sm:w-12"
+          />
           <span
-            className={`flex h-9 w-9 items-center justify-center rounded-full font-heading text-lg font-semibold transition-colors ${
-              scrolled ? "bg-saffron-600 text-white" : "bg-white/15 text-gold-100"
-            }`}
-          >
-            G
-          </span>
-          <span
-            className={`font-heading text-2xl font-semibold transition-colors ${
+            className={`font-heading text-base font-semibold leading-tight transition-colors sm:text-2xl ${
               scrolled ? "text-saffron-800" : "text-gold-100 drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)]"
             }`}
           >
-            Guruji
+            Shri Ram Maruti Dham
           </span>
-        </a>
+        </Link>
 
         <ul className="hidden md:flex items-center gap-9">
           {LINKS.map((link) => (
@@ -91,24 +92,25 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden md:block">
-          <a
-            href="/#donate"
-            className="rounded-full bg-saffron-600 px-6 py-2.5 font-body text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-saffron-700 hover:shadow-lg"
+        <div className="flex flex-none items-center gap-3">
+          <Link
+            href="/donate"
+            className="donate-pulse inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-linear-to-r from-saffron-500 to-saffron-700 px-3.5 py-2 font-body text-xs font-semibold text-white shadow-lg ring-2 ring-gold-300/70 transition-transform hover:scale-105 sm:px-6 sm:py-2.5 sm:text-sm"
           >
+            <Heart size={15} className="fill-white" />
             Donate Now
-          </a>
-        </div>
+          </Link>
 
-        <button
-          type="button"
-          className={`relative z-10 md:hidden ${scrolled ? "text-saffron-800" : "text-gold-100"}`}
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          <Menu size={26} />
-        </button>
+          <button
+            type="button"
+            className={`relative z-10 md:hidden ${scrolled ? "text-saffron-800" : "text-gold-100"}`}
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            <Menu size={26} />
+          </button>
+        </div>
       </nav>
     </header>
 
@@ -131,11 +133,15 @@ export default function Navbar() {
       >
         <div className="flex items-center justify-between px-6 pt-6">
           <div className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-saffron-600 font-heading text-lg font-semibold text-white">
-              G
-            </span>
-            <span className="font-heading text-xl font-semibold text-gold-100">
-              Guruji
+            <img
+              src="/assets/logo-160.webp"
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-full"
+            />
+            <span className="font-heading text-lg font-semibold leading-tight text-gold-100">
+              Shri Ram Maruti Dham
             </span>
           </div>
           <button
@@ -165,14 +171,14 @@ export default function Navbar() {
         </nav>
 
         <div className="mt-auto space-y-4 px-6 pb-8">
-          <a
-            href="/#donate"
+          <Link
+            href="/donate"
             onClick={() => setOpen(false)}
-            className="flex items-center justify-center gap-2 rounded-full bg-saffron-600 px-6 py-3.5 font-body text-sm font-semibold text-white shadow-md transition-colors hover:bg-saffron-700"
+            className="donate-pulse flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-saffron-500 to-saffron-700 px-6 py-3.5 font-body text-sm font-semibold text-white shadow-lg ring-2 ring-gold-300/70"
           >
-            <Heart size={16} />
+            <Heart size={16} className="fill-white" />
             Donate Now
-          </a>
+          </Link>
           <a
             href="tel:+919415818661"
             onClick={() => setOpen(false)}
