@@ -5,11 +5,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Container from "./Container";
+import { useT } from "@/lib/i18n";
 import { VIDEOS } from "@/constants/videos";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function VideoSlider() {
+  const tr = useT();
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [offset, setOffset] = useState(0);
@@ -106,21 +108,20 @@ export default function VideoSlider() {
         <div ref={headingRef} className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
           <div>
             <span className="font-body text-xs font-semibold uppercase tracking-widest text-saffron-500">
-              Media
+              {tr("media.eyebrow")}
             </span>
             <h2 className="mt-1 font-heading text-3xl md:text-5xl font-semibold text-saffron-800">
-              Satsang Videos
+              {tr("videos.heading")}
             </h2>
             <p className="mt-2 max-w-md font-body text-saffron-700/80">
-              Pravachan, bhajan aur yatra ki jhalkiyaan — dekhiye Swami Jagdish Das Ji ke
-              satsang ke chuninda video.
+              {tr("videos.sub")}
             </p>
           </div>
           <a
             href="/videos"
             className="group mt-2 flex items-center gap-1.5 font-body text-sm font-semibold text-saffron-700 hover:text-saffron-900 sm:mt-0"
           >
-            View All Videos
+            {tr("videos.viewAll")}
             <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
           </a>
         </div>
@@ -131,7 +132,7 @@ export default function VideoSlider() {
               <button
                 type="button"
                 onClick={() => goTo(currentIndex - 1)}
-                aria-label="Previous video"
+                aria-label={tr("videos.prev")}
                 className="absolute left-0 top-1/2 z-10 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full border border-gold-200 bg-white text-saffron-700 shadow-md transition-colors hover:bg-saffron-50 sm:-left-5 sm:h-10 sm:w-10"
               >
                 <ChevronLeft className="h-2.5 w-2.5 sm:h-4.5 sm:w-4.5" />
@@ -140,7 +141,7 @@ export default function VideoSlider() {
               <button
                 type="button"
                 onClick={() => goTo(currentIndex + 1)}
-                aria-label="Next video"
+                aria-label={tr("videos.next")}
                 className="absolute right-0 top-1/2 z-10 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full border border-gold-200 bg-white text-saffron-700 shadow-md transition-colors hover:bg-saffron-50 sm:-right-5 sm:h-10 sm:w-10"
               >
                 <ChevronRight className="h-2.5 w-2.5 sm:h-4.5 sm:w-4.5" />
@@ -176,7 +177,7 @@ export default function VideoSlider() {
                   </div>
                   <div className="absolute inset-x-4 bottom-0 translate-y-1/2 rounded-xl border border-gold-200 bg-white px-2 py-1 text-center shadow-md transition-colors duration-300 group-hover:border-saffron-300 sm:px-4 sm:py-2.5">
                     <p className="font-body text-[11px] font-medium text-saffron-800 transition-colors group-hover:text-saffron-600 sm:text-sm">
-                      {video.title}
+                      {tr(video.title)}
                     </p>
                   </div>
                 </button>
@@ -191,7 +192,7 @@ export default function VideoSlider() {
               key={i}
               type="button"
               onClick={() => goTo(i)}
-              aria-label={`Go to slide ${i + 1}`}
+              aria-label={tr("videos.goTo", { n: i + 1 })}
               className={`h-2.5 rounded-full transition-all ${
                 i === currentIndex ? "w-6 bg-saffron-600" : "w-2.5 bg-gold-200"
               }`}
@@ -208,7 +209,7 @@ export default function VideoSlider() {
           <button
             type="button"
             onClick={() => setActiveVideo(null)}
-            aria-label="Close video"
+            aria-label={tr("videos.close")}
             className="fixed right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
           >
             <X size={22} />

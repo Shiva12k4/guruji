@@ -5,10 +5,12 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MapPin, Phone } from "lucide-react";
 import Container from "./Container";
+import { useT } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function AshramShowcase() {
+  const tr = useT();
   const sectionRef = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -53,22 +55,20 @@ export default function AshramShowcase() {
           >
             <img
               src="/assets/ashram-night.webp"
-              alt="Shri Ram Maruti Dham Ashram, Varanasi"
+              alt={tr("ashram.alt")}
               className="h-full w-full object-cover"
             />
           </div>
 
           <div ref={textRef}>
             <span className="font-body text-xs font-semibold uppercase tracking-widest text-saffron-500">
-              Padhariye
+              {tr("ashram.eyebrow")}
             </span>
             <h2 className="mt-1 font-heading text-3xl font-semibold text-saffron-800 md:text-5xl">
-              Hamara Ashram
+              {tr("ashram.heading")}
             </h2>
             <p className="mt-4 font-body text-base leading-relaxed text-saffron-700/90">
-              Shri Ram Maruti Dham, Swami Jagdish Das Ji Maharaj ka ashram Varanasi mein sthit hai,
-              jahan har varsh satsang, yagya aur seva karyakram hote hain.
-              Aapka is pavitra sthal par swagat hai.
+              {tr("ashram.text")}
             </p>
 
             <ul className="mt-6 space-y-3 font-body text-sm text-saffron-700/90">
@@ -77,9 +77,9 @@ export default function AshramShowcase() {
                   <MapPin size={16} />
                 </span>
                 <span className="pt-1.5">
-                  Upasana Nagar, G.T. Road (Bypass),
+                  {tr("addr.line1")}
                   <br />
-                  Varanasi, Uttar Pradesh - 221106
+                  {tr("addr.line2")}
                 </span>
               </li>
               <li className="flex items-center gap-3">

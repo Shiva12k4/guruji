@@ -6,12 +6,14 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
 import Container from "./Container";
+import { useT } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const BLOB = "63% 37% 54% 46% / 55% 48% 52% 45%";
 
 export default function GuruParichay() {
+  const tr = useT();
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const devarahaImgRef = useRef<HTMLDivElement>(null);
@@ -75,10 +77,10 @@ export default function GuruParichay() {
       <Container>
         <div ref={headingRef} className="text-center">
           <h2 className="font-heading text-3xl md:text-5xl font-semibold text-saffron-800">
-            Sant Parichay
+            {tr("saints.heading")}
           </h2>
           <p className="mt-2 font-body text-saffron-700/80">
-            Hamare pujya santon ka jeevan parichay
+            {tr("saints.sub")}
           </p>
         </div>
 
@@ -98,7 +100,7 @@ export default function GuruParichay() {
             >
               <img
                 src="/assets/homepage-devara.webp"
-                alt="Yogiraj Shri Devraha Baba"
+                alt={tr("devraha.alt")}
                 className="h-full w-full object-contain"
               />
             </div>
@@ -106,10 +108,10 @@ export default function GuruParichay() {
 
           <div ref={devarahaTextRef} className="lg:col-span-5 lg:text-left">
             <span className="font-body text-[10px] font-semibold uppercase tracking-widest text-saffron-500 lg:text-xs">
-              &mdash; Sant Parichay
+              {tr("saints.eyebrow")}
             </span>
             <h3 className="mt-2 font-heading text-lg font-semibold leading-tight text-saffron-900 lg:text-4xl">
-              Yogiraj Shri Devraha Baba
+              {tr("devraha.name")}
             </h3>
 
             <div className="relative float-right ml-3 mb-1 w-24 lg:hidden">
@@ -125,27 +127,21 @@ export default function GuruParichay() {
               >
                 <img
                   src="/assets/homepage-devara.webp"
-                  alt="Yogiraj Shri Devraha Baba"
+                  alt={tr("devraha.alt")}
                   className="h-full w-full object-contain"
                 />
               </div>
             </div>
 
             <p className="mt-2 font-body text-xs leading-relaxed text-saffron-700/90 lg:mt-4 lg:text-base">
-              Yogiraj Shri Devraha Baba was a great Siddha Yogi saint of
-              India, renowned as the &quot;ageless Yogi.&quot; He spent his
-              early years on a machan by the Sarayu river in Deoria, Uttar
-              Pradesh, and later lived atop a machan by the Yamuna in
-              Vrindavan, dedicated to his spiritual practice. He left his
-              mortal body on 19th June 1990 in Vrindavan. His Samadhi Sthal
-              in Vrindavan remains a revered site for devotees to this day.
+              {tr("devraha.p1")} {tr("devraha.p2")} {tr("devraha.p3")}
             </p>
 
             <Link
               href="/about#devraha-baba"
               className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-saffron-600 px-4 py-2 font-body text-xs font-medium text-white transition-colors hover:bg-saffron-700 lg:mt-6 lg:gap-2 lg:px-7 lg:py-3 lg:text-sm"
             >
-              Discover More
+              {tr("saints.discover")}
               <ArrowRight size={16} />
             </Link>
           </div>
@@ -153,11 +149,10 @@ export default function GuruParichay() {
           <div className="hidden lg:flex mx-auto w-full max-w-xs flex-col justify-center rounded-2xl border border-gold-200 bg-gold-50/60 p-6 lg:col-span-3 lg:max-w-none">
             <span className="font-heading text-3xl leading-none text-saffron-400">&#10098;</span>
             <p className="mt-2 font-heading text-base italic leading-relaxed text-saffron-800">
-              Sant ka sharir to chala jata hai, par unki urja hamesha rehti
-              hai.
+              {tr("saints.quote1")}
             </p>
             <span className="mt-1 block text-right font-heading text-3xl leading-none text-saffron-400">&#10099;</span>
-            <span className="mt-3 font-body text-xs text-saffron-500">&mdash; Sant Vachan</span>
+            <span className="mt-3 font-body text-xs text-saffron-500">{tr("saints.quote1By")}</span>
           </div>
         </div>
 
@@ -166,48 +161,42 @@ export default function GuruParichay() {
           <div className="hidden lg:order-1 lg:flex mx-auto w-full max-w-xs flex-col justify-center rounded-2xl border border-gold-200 bg-gold-50/60 p-6 lg:col-span-3 lg:max-w-none">
             <span className="font-heading text-3xl leading-none text-saffron-400">&#10098;</span>
             <p className="mt-2 font-heading text-base italic leading-relaxed text-saffron-800">
-              Guru ki kripa se hi jeevan mein sacchi shanti aur disha milti
-              hai.
+              {tr("saints.quote2")}
             </p>
             <span className="mt-1 block text-right font-heading text-3xl leading-none text-saffron-400">&#10099;</span>
-            <span className="mt-3 font-body text-xs text-saffron-500">&mdash; Swami Jagdish Das Ji Maharaj</span>
+            <span className="mt-3 font-body text-xs text-saffron-500">&mdash; {tr("brand.swami")}</span>
           </div>
 
           <div ref={gurujiTextRef} className="lg:order-2 lg:col-span-5 lg:text-left">
             <span className="font-body text-[10px] font-semibold uppercase tracking-widest text-saffron-500 lg:text-xs">
-              &mdash; Sant Parichay
+              {tr("saints.eyebrow")}
             </span>
             <h3 className="mt-2 font-heading text-lg font-semibold leading-tight text-saffron-900 lg:text-4xl">
-              Guru Parichay
+              {tr("saints.guruHeading")}
             </h3>
 
             <div className="relative float-left mr-3 mb-1 w-36 lg:hidden">
               <div className="relative aspect-square w-full overflow-hidden rounded-full border-4 border-white shadow-lg">
                 <img
                   src="/assets/guruji-portrait.webp"
-                  alt="Swami Jagdish Das Ji Maharaj"
+                  alt={tr("brand.swami")}
                   className="h-full w-full object-cover object-[center_25%]"
                 />
               </div>
             </div>
 
             <p className="mt-2 font-body text-xs leading-relaxed text-saffron-700/90 lg:mt-4 lg:text-base">
-              Swami Jagdish Das Ji Maharaj ne apna jeevan Hanuman bhakti, satsang aur samaj seva ko
-              samarpit kiya hai. Varshon ki sadhna aur anubhav ke madhyam se
-              unhone hazaaron shraddhaluon ko dharm ke path par agrasar kiya
-              hai. Unka jeevan tyaag, karuna aur bhakti ka jeeta jaagta
-              udaharan hai.
+              {tr("swami.a")}
             </p>
             <p className="mt-2 font-body text-xs leading-relaxed text-saffron-700/90 lg:mt-3 lg:text-base">
-              Aaj bhi wo desh-videsh mein satsang, pravachan aur yatra ke
-              madhyam se logon tak Hanuman ji ka ashirwad pahunchate hain.
+              {tr("swami.b")}
             </p>
 
             <Link
               href="/about#swami-ji"
               className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-saffron-600 px-4 py-2 font-body text-xs font-medium text-white transition-colors hover:bg-saffron-700 lg:mt-6 lg:gap-2 lg:px-7 lg:py-3 lg:text-sm"
             >
-              Discover More
+              {tr("saints.discover")}
               <ArrowRight size={16} />
             </Link>
           </div>
@@ -216,7 +205,7 @@ export default function GuruParichay() {
             <div className="relative aspect-square w-full overflow-hidden rounded-full border-4 border-white shadow-lg">
               <img
                 src="/assets/guruji-portrait.webp"
-                alt="Swami Jagdish Das Ji Maharaj"
+                alt={tr("brand.swami")}
                 className="h-full w-full object-cover object-[center_25%]"
               />
             </div>

@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { Play, X } from "lucide-react";
 import Container from "./Container";
+import { useT } from "@/lib/i18n";
 import { VIDEOS } from "@/constants/videos";
 
 export default function VideoGallery() {
+  const tr = useT();
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
@@ -24,13 +26,13 @@ export default function VideoGallery() {
       <Container>
         <div className="text-center">
           <span className="font-body text-xs font-semibold uppercase tracking-widest text-saffron-500">
-            Media
+            {tr("media.eyebrow")}
           </span>
           <h1 className="mt-1 font-heading text-3xl font-semibold text-saffron-800 md:text-5xl">
-            Satsang Videos
+            {tr("videos.heading")}
           </h1>
           <p className="mx-auto mt-2 max-w-md font-body text-saffron-700/80">
-            Pravachan, aarti, yatra aur utsav ke sabhi video ek jagah.
+            {tr("videos.pageSub")}
           </p>
         </div>
 
@@ -41,7 +43,7 @@ export default function VideoGallery() {
               type="button"
               onClick={() => setActive(v.src)}
               className="group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron-600"
-              aria-label={`Play: ${v.title}`}
+              aria-label={tr("videos.play", { title: tr(v.title) })}
             >
               <div className="relative aspect-9/16 overflow-hidden rounded-2xl border border-gold-200 bg-black shadow-md transition-shadow group-hover:shadow-xl">
                 {/* #t=0.1 makes the browser show a still first frame without autoplaying */}
@@ -59,7 +61,7 @@ export default function VideoGallery() {
                 </div>
               </div>
               <p className="mt-2 text-center font-body text-sm font-medium text-saffron-800 group-hover:text-saffron-600">
-                {v.title}
+                {tr(v.title)}
               </p>
             </button>
           ))}
@@ -76,7 +78,7 @@ export default function VideoGallery() {
           <button
             type="button"
             onClick={() => setActive(null)}
-            aria-label="Close video"
+            aria-label={tr("videos.close")}
             className="fixed right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
           >
             <X size={22} />

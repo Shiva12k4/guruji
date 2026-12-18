@@ -10,7 +10,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Maha Yagya | Shri Ram Maruti Dham",
   description:
-    "2005 se 2026 tak Swami Jagdish Das Ji Maharaj dwara sankalpit 151 Shri Maruti Mahayagya ki yatra.",
+    "The journey of 151 Shri Maruti Mahayagyas resolved by Swami Jagdish Das Ji Maharaj, from 2005 to 2026.",
 };
 
 export default function MahaYagyaPage() {

@@ -1,16 +1,20 @@
+"use client";
+
 import Link from "next/link";
 import { MapPin, Phone, ArrowRight, Heart } from "lucide-react";
 import Container from "./Container";
+import { useT } from "@/lib/i18n";
 
 const LINKS = [
-  { label: "About Us", href: "/about" },
-  { label: "Maha Yagya", href: "/maha-yagya" },
-  { label: "Donate", href: "/donate" },
-  { label: "Videos", href: "/videos" },
-  { label: "Gallery", href: "/#gallery" },
-];
+  { key: "nav.about", href: "/about" },
+  { key: "nav.mahaYagya", href: "/maha-yagya" },
+  { key: "donate.eyebrow", href: "/donate" },
+  { key: "nav.videos", href: "/videos" },
+  { key: "footer.gallery", href: "/#gallery" },
+] as const;
 
 export default function Footer() {
+  const tr = useT();
   return (
     <footer
       className="relative overflow-hidden text-saffron-100"
@@ -30,33 +34,32 @@ export default function Footer() {
             <div className="flex items-center gap-2.5">
               <img
                 src="/assets/logo-160.webp"
-                alt="Shri Ram Maruti Dham Trust logo"
+                alt={tr("brand.logoAlt")}
                 width={48}
                 height={48}
                 className="h-12 w-12 rounded-full shadow-md"
               />
               <h3 className="font-heading text-xl font-semibold text-gold-100">
-                Shri Ram Maruti Dham
+                {tr("brand.name")}
               </h3>
             </div>
             <p className="mt-4 font-body text-sm leading-relaxed text-saffron-200/80">
-              Hanuman bhakti, satsang aur seva ke madhyam se jeevan mein
-              shanti aur ashirwad.
+              {tr("footer.tagline")}
             </p>
             <Link
               href="/donate"
               className="donate-pulse mt-5 inline-flex items-center gap-2 rounded-full bg-linear-to-r from-saffron-500 to-saffron-700 px-6 py-2.5 font-body text-sm font-semibold text-white shadow-lg ring-2 ring-gold-300/70 transition-transform hover:scale-105"
             >
               <Heart size={15} className="fill-white" />
-              Donate Now
+              {tr("nav.donate")}
             </Link>
           </div>
 
           <div>
-            <h4 className="font-heading text-lg text-gold-200">Quick Links</h4>
+            <h4 className="font-heading text-lg text-gold-200">{tr("footer.quickLinks")}</h4>
             <ul className="mt-4 space-y-3 font-body text-sm text-saffron-200/80">
               {LINKS.map((link) => (
-                <li key={link.label}>
+                <li key={link.key}>
                   <a
                     href={link.href}
                     className="group inline-flex items-center gap-1.5 transition-colors hover:text-gold-100"
@@ -65,7 +68,7 @@ export default function Footer() {
                       size={14}
                       className="text-saffron-400 transition-transform duration-300 group-hover:translate-x-1"
                     />
-                    {link.label}
+                    {tr(link.key)}
                   </a>
                 </li>
               ))}
@@ -73,16 +76,16 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-heading text-lg text-gold-200">Connect</h4>
+            <h4 className="font-heading text-lg text-gold-200">{tr("footer.connect")}</h4>
             <ul className="mt-4 space-y-4 font-body text-sm text-saffron-200/80">
               <li className="flex items-start gap-3">
                 <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white/10 text-gold-200">
                   <MapPin size={14} />
                 </span>
                 <span className="pt-1">
-                  Upasana Nagar, G.T. Road (Bypass),
+                  {tr("addr.line1")}
                   <br />
-                  Varanasi, Uttar Pradesh - 221106
+                  {tr("addr.line2")}
                 </span>
               </li>
               <li>
@@ -102,7 +105,7 @@ export default function Footer() {
       </Container>
 
       <div className="border-t border-white/10 py-6 text-center font-body text-xs text-saffron-300/70">
-        &copy; {new Date().getFullYear()} Shri Ram Maruti Dham Trust. All rights reserved.
+        {tr("footer.copyright", { year: new Date().getFullYear() })}
       </div>
     </footer>
   );

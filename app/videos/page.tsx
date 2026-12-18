@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Videos | Shri Ram Maruti Dham",
-  description: "Swami Jagdish Das Ji Maharaj ke satsang, aarti, yatra aur utsav ke sabhi video.",
+  description: "Videos of satsang, aarti, yatra and festivals of Swami Jagdish Das Ji Maharaj.",
 };
 
 export default function VideosPage() {

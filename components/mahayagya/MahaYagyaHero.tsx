@@ -4,16 +4,18 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Container from "../Container";
+import { useT } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const STATS = [
-  { target: 151, suffix: "", label: "Maha Yagya" },
-  { target: 21, suffix: "", label: "Varsh (2005–2026)" },
-  { target: 15, suffix: "+", label: "Rajya" },
-];
+  { target: 151, suffix: "", label: "stats.yagya" },
+  { target: 21, suffix: "", label: "stats.years" },
+  { target: 15, suffix: "+", label: "stats.states" },
+] as const;
 
 export default function MahaYagyaHero() {
+  const tr = useT();
   const sectionRef = useRef<HTMLElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
   const counterRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -57,7 +59,7 @@ export default function MahaYagyaHero() {
       <div className="relative flex min-h-[60vh] w-full items-end overflow-hidden md:min-h-[75vh]">
         <img
           src="/assets/real-yagya-havan.webp"
-          alt="Swami Jagdish Das Ji Maharaj conducting Shri Maruti Mahayagya"
+          alt={tr("mahayagya.heroAlt")}
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div
@@ -71,14 +73,13 @@ export default function MahaYagyaHero() {
 
         <Container className="relative z-10 w-full pb-10 pt-28 text-center md:pb-14">
           <span className="font-body text-xs font-semibold uppercase tracking-[0.25em] text-gold-200/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)]">
-            Swami Jagdish Das Ji ka Sankalp
+            {tr("mahayagya.eyebrow")}
           </span>
           <h1 className="mt-3 font-heading text-4xl font-semibold text-gold-100 drop-shadow-[0_2px_14px_rgba(0,0,0,0.7)] md:text-6xl">
-            Shri Maruti Mahayagya
+            {tr("mahayagya.title")}
           </h1>
           <p className="mx-auto mt-4 max-w-xl font-body text-base text-saffron-100/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)] md:text-lg">
-            2005 se 2026 tak, Swami Jagdish Das Ji dwara desh ke alag-alag rajyon mein
-            sankalpit 151 Maha Yagya ki divya yatra.
+            {tr("mahayagya.sub")}
           </p>
         </Container>
       </div>
@@ -106,7 +107,7 @@ export default function MahaYagyaHero() {
                   0{stat.suffix}
                 </span>
                 <span className="mt-1 font-body text-[11px] leading-tight text-saffron-100/80 sm:mt-2 sm:text-sm">
-                  {stat.label}
+                  {tr(stat.label)}
                 </span>
               </div>
             ))}

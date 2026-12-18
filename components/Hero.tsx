@@ -4,10 +4,12 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import PetalsBackground from "./PetalsBackground";
+import { useT } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero() {
+  const tr = useT();
   const sectionRef = useRef<HTMLElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const hanumanRef = useRef<HTMLImageElement>(null);
@@ -163,7 +165,7 @@ export default function Hero() {
       <img
         ref={hanumanRef}
         src="/assets/hanuman-cutout.webp"
-        alt="Hanuman ji"
+        alt={tr("hero.hanumanAlt")}
         fetchPriority="high"
         className="absolute left-1/2 top-[16%] h-[70%] -translate-x-1/2 object-contain"
       />
@@ -182,7 +184,7 @@ export default function Hero() {
       <img
         ref={gurujiRef}
         src="/assets/guruji-cutout.webp"
-        alt="Swami Jagdish Das Ji Maharaj"
+        alt={tr("brand.swami")}
         className="absolute left-1/2 bottom-0 h-[46%] -translate-x-1/2 object-contain"
       />
 
@@ -210,10 +212,10 @@ export default function Hero() {
 
       <div className="relative z-10 flex h-full flex-col items-center justify-start pt-28 md:pt-32 px-6 text-center">
         <h1 className="font-heading text-4xl md:text-6xl font-semibold text-gold-100 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
-          Jai Shri Ram, Jai Hanuman
+          {tr("hero.title")}
         </h1>
         <p className="mt-4 max-w-xl font-body text-base md:text-lg text-saffron-100/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">
-          Ashirwad, satsang aur seva ke path par aapka swagat hai
+          {tr("hero.sub")}
         </p>
       </div>
     </section>

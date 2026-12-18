@@ -29,7 +29,7 @@ export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
   if (rateLimited(ip)) {
     return Response.json(
-      { error: "Bahut zyada requests. Kuch der baad dobara koshish karein." },
+      { error: "Too many requests." },
       { status: 429 }
     );
   }
@@ -53,14 +53,14 @@ export async function POST(request: Request) {
   };
 
   if (!data.name || !data.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-    return Response.json({ error: "Naam, sahi email aur message zaroori hain." }, { status: 400 });
+    return Response.json({ error: "Name, a valid email and a message are required." }, { status: 400 });
   }
 
   const url = process.env.GOOGLE_SCRIPT_URL;
   const secret = process.env.GOOGLE_SCRIPT_SECRET;
   if (!url || !secret) {
     console.error("Contact form: GOOGLE_SCRIPT_URL / GOOGLE_SCRIPT_SECRET not set");
-    return Response.json({ error: "Server abhi configure nahi hai." }, { status: 500 });
+    return Response.json({ error: "Server is not configured." }, { status: 500 });
   }
 
   try {
@@ -73,11 +73,11 @@ export async function POST(request: Request) {
     const result = await res.json().catch(() => null);
     if (!res.ok || !result?.ok) {
       console.error("Contact form: Apps Script rejected", res.status, result);
-      return Response.json({ error: "Message save nahi ho paya. Dobara koshish karein." }, { status: 502 });
+      return Response.json({ error: "Could not save the message." }, { status: 502 });
     }
     return Response.json({ ok: true });
   } catch (err) {
     console.error("Contact form: request to Apps Script failed", err);
-    return Response.json({ error: "Message save nahi ho paya. Dobara koshish karein." }, { status: 502 });
+    return Response.json({ error: "Could not save the message." }, { status: 502 });
   }
 }

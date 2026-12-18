@@ -5,93 +5,95 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import Container from "./Container";
+import { useT } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const EVENTS = [
   {
     day: "12",
-    month: "Oct",
+    month: { en: "Oct", hi: "अक्टू" },
     year: "2026",
-    time: "6:00 AM – 9:00 PM",
-    city: "Delhi",
-    venue: "Hanuman Mandir, Connaught Place",
-    title: "Maha Rudrabhishek Puja",
+    time: { en: "6:00 AM – 9:00 PM", hi: "सुबह 6:00 – रात 9:00" },
+    city: { en: "Delhi", hi: "दिल्ली" },
+    venue: { en: "Hanuman Mandir, Connaught Place", hi: "हनुमान मंदिर, कनॉट प्लेस" },
+    title: { en: "Maha Rudrabhishek Puja", hi: "महा रुद्राभिषेक पूजा" },
     photo: "/assets/event1.webp",
   },
   {
     day: "26",
-    month: "Oct",
+    month: { en: "Oct", hi: "अक्टू" },
     year: "2026",
-    time: "5:30 PM – 8:30 PM",
-    city: "Mumbai",
-    venue: "Shree Ashram Hall, Andheri",
-    title: "Swami Jagdish Das Ji Satsang Sabha",
+    time: { en: "5:30 PM – 8:30 PM", hi: "शाम 5:30 – रात 8:30" },
+    city: { en: "Mumbai", hi: "मुंबई" },
+    venue: { en: "Shree Ashram Hall, Andheri", hi: "श्री आश्रम हॉल, अंधेरी" },
+    title: { en: "Swami Jagdish Das Ji Satsang Sabha", hi: "स्वामी जगदीश दास जी सत्संग सभा" },
     photo: "/assets/parmarth-niketan-ashram.webp",
   },
   {
     day: "08",
-    month: "Nov",
+    month: { en: "Nov", hi: "नवं" },
     year: "2026",
-    time: "7:00 AM – 12:00 PM",
-    city: "Jaipur",
-    venue: "Birla Mandir Prangan",
-    title: "Hanuman Chalisa Path (108 Baar)",
+    time: { en: "7:00 AM – 12:00 PM", hi: "सुबह 7:00 – दोपहर 12:00" },
+    city: { en: "Jaipur", hi: "जयपुर" },
+    venue: { en: "Birla Mandir Premises", hi: "बिड़ला मंदिर प्रांगण" },
+    title: { en: "Hanuman Chalisa Path (108 Times)", hi: "हनुमान चालीसा पाठ (108 बार)" },
     photo: "/assets/event2.webp",
   },
   {
     day: "22",
-    month: "Nov",
+    month: { en: "Nov", hi: "नवं" },
     year: "2026",
-    time: "4:00 PM – 9:00 PM",
-    city: "Varanasi",
-    venue: "Ganga Ghat, Assi Ghat",
-    title: "Sandhya Aarti aur Bhajan Sandhya",
+    time: { en: "4:00 PM – 9:00 PM", hi: "शाम 4:00 – रात 9:00" },
+    city: { en: "Varanasi", hi: "वाराणसी" },
+    venue: { en: "Ganga Ghat, Assi Ghat", hi: "गंगा घाट, अस्सी घाट" },
+    title: { en: "Sandhya Aarti and Bhajan Sandhya", hi: "संध्या आरती एवं भजन संध्या" },
     photo: "/assets/event3.webp",
   },
   {
     day: "05",
-    month: "Dec",
+    month: { en: "Dec", hi: "दिसं" },
     year: "2026",
-    time: "6:00 AM – 6:00 PM",
-    city: "Ayodhya",
-    venue: "Ram Janmabhoomi Path",
-    title: "Maha Yatra aur Darshan",
+    time: { en: "6:00 AM – 6:00 PM", hi: "सुबह 6:00 – शाम 6:00" },
+    city: { en: "Ayodhya", hi: "अयोध्या" },
+    venue: { en: "Ram Janmabhoomi Path", hi: "राम जन्मभूमि पथ" },
+    title: { en: "Maha Yatra and Darshan", hi: "महा यात्रा एवं दर्शन" },
     photo: "/assets/event4.webp",
   },
   {
     day: "19",
-    month: "Dec",
+    month: { en: "Dec", hi: "दिसं" },
     year: "2026",
-    time: "5:00 PM – 8:00 PM",
-    city: "Haridwar",
-    venue: "Har Ki Pauri",
-    title: "Ganga Aarti Sammelan",
+    time: { en: "5:00 PM – 8:00 PM", hi: "शाम 5:00 – रात 8:00" },
+    city: { en: "Haridwar", hi: "हरिद्वार" },
+    venue: { en: "Har Ki Pauri", hi: "हर की पौड़ी" },
+    title: { en: "Ganga Aarti Sammelan", hi: "गंगा आरती सम्मेलन" },
     photo: "/assets/event5.webp",
   },
   {
     day: "02",
-    month: "Jan",
+    month: { en: "Jan", hi: "जन" },
     year: "2027",
-    time: "9:00 AM – 1:00 PM",
-    city: "Ujjain",
-    venue: "Mahakaleshwar Prangan",
-    title: "Naya Varsh Ashirwad Samaroh",
+    time: { en: "9:00 AM – 1:00 PM", hi: "सुबह 9:00 – दोपहर 1:00" },
+    city: { en: "Ujjain", hi: "उज्जैन" },
+    venue: { en: "Mahakaleshwar Premises", hi: "महाकालेश्वर प्रांगण" },
+    title: { en: "New Year Blessing Ceremony", hi: "नववर्ष आशीर्वाद समारोह" },
     photo: "/assets/event6.webp",
   },
   {
     day: "16",
-    month: "Jan",
+    month: { en: "Jan", hi: "जन" },
     year: "2027",
-    time: "6:30 PM – 9:30 PM",
-    city: "Pune",
-    venue: "Shivaji Nagar Community Hall",
-    title: "Satsang aur Prasad Vitran",
+    time: { en: "6:30 PM – 9:30 PM", hi: "शाम 6:30 – रात 9:30" },
+    city: { en: "Pune", hi: "पुणे" },
+    venue: { en: "Shivaji Nagar Community Hall", hi: "शिवाजी नगर कम्युनिटी हॉल" },
+    title: { en: "Satsang and Prasad Distribution", hi: "सत्संग एवं प्रसाद वितरण" },
     photo: "/assets/event7.webp",
   },
 ];
 
 export default function UpcomingEvents() {
+  const tr = useT();
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -169,21 +171,20 @@ export default function UpcomingEvents() {
         <div ref={headingRef} className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
           <div>
             <span className="font-body text-xs font-semibold uppercase tracking-widest text-saffron-500">
-              Calendar
+              {tr("events.eyebrow")}
             </span>
             <h2 className="mt-1 font-heading text-3xl md:text-5xl font-semibold text-saffron-800">
-              Upcoming Events
+              {tr("events.heading")}
             </h2>
             <p className="mt-2 max-w-md font-body text-saffron-700/80">
-              Aane wale satsang, yatra aur puja karyakram — apne shehar ki
-              tareekh yaad rakhiye.
+              {tr("events.sub")}
             </p>
           </div>
           <a
             href="#"
             className="group mt-2 flex items-center gap-1.5 font-body text-sm font-semibold text-saffron-700 hover:text-saffron-900 sm:mt-0"
           >
-            View Full Calendar
+            {tr("events.viewAll")}
             <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
           </a>
         </div>
@@ -192,7 +193,7 @@ export default function UpcomingEvents() {
           <button
             type="button"
             onClick={() => goTo(activeIndex - 1)}
-            aria-label="Previous event"
+            aria-label={tr("events.prev")}
             className="absolute left-1 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gold-200 bg-white text-saffron-700 shadow-md transition-colors hover:bg-saffron-50 sm:-left-4 sm:h-11 sm:w-11"
           >
             <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -201,7 +202,7 @@ export default function UpcomingEvents() {
           <button
             type="button"
             onClick={() => goTo(activeIndex + 1)}
-            aria-label="Next event"
+            aria-label={tr("events.next")}
             className="absolute right-1 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gold-200 bg-white text-saffron-700 shadow-md transition-colors hover:bg-saffron-50 sm:-right-4 sm:h-11 sm:w-11"
           >
             <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -241,13 +242,13 @@ export default function UpcomingEvents() {
                           {event.day}
                         </span>
                         <span className="mt-0.5 font-body text-[10px] uppercase tracking-wide">
-                          {event.month}
+                          {tr(event.month)}
                         </span>
                       </div>
 
                       {i === 0 && (
                         <span className="absolute right-3 top-3 rounded-full bg-white px-3 py-1 font-body text-[10px] font-semibold uppercase tracking-wide text-saffron-700 shadow-md">
-                          Next Event
+                          {tr("events.nextBadge")}
                         </span>
                       )}
                     </div>
@@ -255,16 +256,16 @@ export default function UpcomingEvents() {
                     <div className="p-5">
                       <span className="flex items-center gap-1 font-body text-xs font-semibold uppercase tracking-wide text-saffron-600">
                         <MapPin size={12} />
-                        {event.city}
+                        {tr(event.city)}
                       </span>
                       <h3 className="mt-1 font-heading text-lg font-semibold text-saffron-900">
-                        {event.title}
+                        {tr(event.title)}
                       </h3>
                       <p className="mt-1 font-body text-sm text-saffron-700/80">
-                        {event.venue}
+                        {tr(event.venue)}
                       </p>
                       <p className="mt-1 font-body text-xs text-gold-600">
-                        {event.time} &middot; {event.year}
+                        {tr(event.time)} &middot; {event.year}
                       </p>
                     </div>
                   </div>
@@ -279,7 +280,7 @@ export default function UpcomingEvents() {
                 key={i}
                 type="button"
                 onClick={() => goTo(i)}
-                aria-label={`Go to event ${i + 1}`}
+                aria-label={tr("events.goTo", { n: i + 1 })}
                 className={`h-2.5 rounded-full transition-all ${
                   i === activeIndex ? "w-6 bg-saffron-600" : "w-2.5 bg-gold-200"
                 }`}

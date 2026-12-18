@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { User, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import Container from "./Container";
+import { useT } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,40 +20,52 @@ const AVATAR_GRADIENTS = [
 
 const TESTIMONIALS = [
   {
-    name: "Ramesh Chandra Tiwari",
-    city: "Varanasi",
-    quote:
-      "Swami Jagdish Das Ji ke satsang mein pehli baar gaya tha aur wahan jo shanti mili, wo shabdon mein bayan nahi kar sakta. Unka ashirwad hamesha mehsoos hota hai.",
+    name: { en: "Ramesh Chandra Tiwari", hi: "रमेश चंद्र तिवारी" },
+    city: { en: "Varanasi", hi: "वाराणसी" },
+    quote: {
+      en: "I went to the satsang of Swami Jagdish Das Ji for the first time and the peace I found there is beyond words. His blessings are felt always.",
+      hi: "स्वामी जगदीश दास जी के सत्संग में पहली बार गया था और वहाँ जो शांति मिली, वह शब्दों में बयान नहीं कर सकता। उनका आशीर्वाद हमेशा महसूस होता है।",
+    },
   },
   {
-    name: "Sunita Devi",
-    city: "Ghaziabad",
-    quote:
-      "Maha Yagya mein participate karne ka avsar mila, poora parivar aaj bhi us anubhav ko yaad karta hai. Swami Jagdish Das Ji ka margdarshan bahut hi seedha aur asardar hai.",
+    name: { en: "Sunita Devi", hi: "सुनीता देवी" },
+    city: { en: "Ghaziabad", hi: "गाज़ियाबाद" },
+    quote: {
+      en: "I got the chance to take part in the Maha Yagya, and my whole family still remembers that experience. The guidance of Swami Jagdish Das Ji is very simple and effective.",
+      hi: "महायज्ञ में भाग लेने का अवसर मिला, पूरा परिवार आज भी उस अनुभव को याद करता है। स्वामी जगदीश दास जी का मार्गदर्शन बहुत ही सीधा और असरदार है।",
+    },
   },
   {
-    name: "Anil Kumar Sharma",
-    city: "Jaipur",
-    quote:
-      "15 saal se Swami Jagdish Das Ji se juda hua hoon. Unki bataayi hui baatein zindagi ke har mushkil pal mein raah dikhati hain.",
+    name: { en: "Anil Kumar Sharma", hi: "अनिल कुमार शर्मा" },
+    city: { en: "Jaipur", hi: "जयपुर" },
+    quote: {
+      en: "I have been associated with Swami Jagdish Das Ji for 15 years. His teachings show the way in every difficult moment of life.",
+      hi: "15 साल से स्वामी जगदीश दास जी से जुड़ा हुआ हूँ। उनकी बताई हुई बातें ज़िंदगी के हर मुश्किल पल में राह दिखाती हैं।",
+    },
   },
   {
-    name: "Meena Rathi",
-    city: "Mumbai",
-    quote:
-      "Hanuman Chalisa path ke karyakram mein shamil hokar jo bhaav jaga, wo mere jeevan ka sabse yaadgar din tha. Dhanyawad Swami Jagdish Das Ji.",
+    name: { en: "Meena Rathi", hi: "मीना राठी" },
+    city: { en: "Mumbai", hi: "मुंबई" },
+    quote: {
+      en: "Joining the Hanuman Chalisa path programme awakened a feeling that made it the most memorable day of my life. Thank you, Swami Jagdish Das Ji.",
+      hi: "हनुमान चालीसा पाठ के कार्यक्रम में शामिल होकर जो भाव जागा, वह मेरे जीवन का सबसे यादगार दिन था। धन्यवाद स्वामी जगदीश दास जी।",
+    },
   },
   {
-    name: "Vijay Prasad Yadav",
-    city: "Prayagraj",
-    quote:
-      "Magh Mela mein har saal Swami Jagdish Das Ji ke sannidhya mein rehna mera saubhagya hai. Unka aashirwad hamesha sath rehta hai.",
+    name: { en: "Vijay Prasad Yadav", hi: "विजय प्रसाद यादव" },
+    city: { en: "Prayagraj", hi: "प्रयागराज" },
+    quote: {
+      en: "It is my good fortune to stay in the presence of Swami Jagdish Das Ji at the Magh Mela every year. His blessings are always with me.",
+      hi: "माघ मेले में हर साल स्वामी जगदीश दास जी के सान्निध्य में रहना मेरा सौभाग्य है। उनका आशीर्वाद हमेशा साथ रहता है।",
+    },
   },
   {
-    name: "Kavita Singh",
-    city: "Lucknow",
-    quote:
-      "Ashram mein pehli visit se hi mann ko ek gehri shanti mili. Swami Jagdish Das Ji ke pravachan seedhe dil tak pahunchte hain.",
+    name: { en: "Kavita Singh", hi: "कविता सिंह" },
+    city: { en: "Lucknow", hi: "लखनऊ" },
+    quote: {
+      en: "From my very first visit to the ashram I felt a deep peace of mind. The discourses of Swami Jagdish Das Ji reach straight to the heart.",
+      hi: "आश्रम में पहली यात्रा से ही मन को एक गहरी शांति मिली। स्वामी जगदीश दास जी के प्रवचन सीधे दिल तक पहुँचते हैं।",
+    },
   },
 ];
 
@@ -70,6 +83,7 @@ function StarRow() {
 }
 
 function TestimonialCard({ t, i }: { t: (typeof TESTIMONIALS)[number]; i: number }) {
+  const tr = useT();
   return (
     <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-gold-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-saffron-300 hover:shadow-xl">
       <span
@@ -87,9 +101,9 @@ function TestimonialCard({ t, i }: { t: (typeof TESTIMONIALS)[number]; i: number
         </span>
         <div>
           <p className="font-heading text-base font-semibold text-saffron-900">
-            {t.name}
+            {tr(t.name)}
           </p>
-          <p className="font-body text-xs text-saffron-600">{t.city}</p>
+          <p className="font-body text-xs text-saffron-600">{tr(t.city)}</p>
         </div>
       </div>
 
@@ -98,13 +112,14 @@ function TestimonialCard({ t, i }: { t: (typeof TESTIMONIALS)[number]; i: number
       </div>
 
       <p className="relative mt-4 flex-1 font-body text-sm leading-relaxed text-saffron-700/90">
-        &#8220;{t.quote}&#8221;
+        &#8220;{tr(t.quote)}&#8221;
       </p>
     </div>
   );
 }
 
 export default function Testimonials() {
+  const tr = useT();
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -180,14 +195,13 @@ export default function Testimonials() {
       <Container>
         <div ref={headingRef} className="text-center">
           <span className="font-body text-xs font-semibold uppercase tracking-widest text-saffron-500">
-            Anubhav
+            {tr("tm.eyebrow")}
           </span>
           <h2 className="mt-1 font-heading text-3xl md:text-5xl font-semibold text-saffron-800">
-            Devotees ke Anubhav
+            {tr("tm.heading")}
           </h2>
           <p className="mx-auto mt-2 max-w-md font-body text-saffron-700/80">
-            Swami Jagdish Das Ji ke satsang aur ashirwad se juday kuch anubhav, unhi ke
-            shabdon mein
+            {tr("tm.sub")}
           </p>
         </div>
 
@@ -196,7 +210,7 @@ export default function Testimonials() {
           className="mt-10 hidden gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-3"
         >
           {TESTIMONIALS.map((t, i) => (
-            <TestimonialCard key={t.name} t={t} i={i} />
+            <TestimonialCard key={t.name.en} t={t} i={i} />
           ))}
         </div>
 
@@ -217,7 +231,7 @@ export default function Testimonials() {
                       pageIndex * PAGE_SIZE + PAGE_SIZE
                     ).map((t, i) => (
                       <TestimonialCard
-                        key={t.name}
+                        key={t.name.en}
                         t={t}
                         i={pageIndex * PAGE_SIZE + i}
                       />
@@ -230,7 +244,7 @@ export default function Testimonials() {
             <button
               type="button"
               onClick={() => goTo(page - 1)}
-              aria-label="Previous testimonials"
+              aria-label={tr("tm.prev")}
               className="absolute left-1 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gold-200 bg-white text-saffron-700 shadow-md"
             >
               <ChevronLeft size={18} />
@@ -238,7 +252,7 @@ export default function Testimonials() {
             <button
               type="button"
               onClick={() => goTo(page + 1)}
-              aria-label="Next testimonials"
+              aria-label={tr("tm.next")}
               className="absolute right-1 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gold-200 bg-white text-saffron-700 shadow-md"
             >
               <ChevronRight size={18} />
@@ -251,7 +265,7 @@ export default function Testimonials() {
                 key={i}
                 type="button"
                 onClick={() => goTo(i)}
-                aria-label={`Go to testimonials page ${i + 1}`}
+                aria-label={tr("tm.goTo", { n: i + 1 })}
                 className={`h-2.5 rounded-full transition-all ${
                   i === page ? "w-6 bg-saffron-600" : "w-2.5 bg-gold-200"
                 }`}

@@ -6,17 +6,18 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BadgeCheck, Heart } from "lucide-react";
 import Container from "./Container";
-import { TAX_80G } from "@/constants/donation";
+import { useT } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const STATS = [
-  { value: "151", label: "Maha Yagya" },
-  { value: "21", label: "Varsh (2005–2026)" },
-  { value: "15+", label: "Rajya" },
-];
+  { value: "151", label: "stats.yagya" },
+  { value: "21", label: "stats.years" },
+  { value: "15+", label: "stats.states" },
+] as const;
 
 export default function DonationCTA() {
+  const tr = useT();
   const sectionRef = useRef<HTMLElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -89,11 +90,10 @@ export default function DonationCTA() {
       <Container className="relative text-center">
         <div ref={contentRef}>
           <h2 className="font-heading text-3xl md:text-5xl font-semibold text-gold-100">
-            Seva Mein Sahyog Dein
+            {tr("donate.title")}
           </h2>
           <p className="mx-auto mt-3 max-w-xl font-body text-base text-saffron-100/90">
-            Aapka daan Hanuman bhakti, satsang aur seva karyon ko aage badhane
-            mein madad karta hai.
+            {tr("donate.sub")}
           </p>
 
           <div className="mx-auto mt-8 flex w-full max-w-md flex-row justify-between gap-2 border-y border-gold-200/20 py-5 sm:gap-8">
@@ -103,7 +103,7 @@ export default function DonationCTA() {
                   {stat.value}
                 </span>
                 <span className="mt-1 font-body text-[11px] leading-tight text-saffron-100/70 sm:text-xs">
-                  {stat.label}
+                  {tr(stat.label)}
                 </span>
               </div>
             ))}
@@ -115,11 +115,11 @@ export default function DonationCTA() {
               className="donate-pulse inline-flex items-center gap-2 rounded-full bg-linear-to-r from-saffron-500 to-saffron-700 px-10 py-4 font-body text-base font-semibold text-white shadow-xl ring-2 ring-gold-300/70 transition-transform duration-300 hover:scale-105"
             >
               <Heart size={18} className="fill-white" />
-              Donate Now
+              {tr("donate.button")}
             </Link>
             <span className="inline-flex items-center gap-1 rounded-full bg-gold-100 px-3 py-1 font-body text-xs font-semibold text-saffron-800">
               <BadgeCheck size={14} />
-              {TAX_80G.label}
+              {tr("donate.badge80g")}
             </span>
           </div>
         </div>

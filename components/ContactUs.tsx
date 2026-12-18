@@ -3,8 +3,11 @@
 import { useState } from "react";
 import { MapPin, Phone, Check } from "lucide-react";
 import Container from "./Container";
+import { useT } from "@/lib/i18n";
+import type { Key } from "@/lib/translations";
 
 export default function ContactUs() {
+  const tr = useT();
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -22,11 +25,12 @@ export default function ContactUs() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(Object.fromEntries(fd.entries())),
       });
-      const result = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(result.error || "Kuch galat ho gaya. Dobara koshish karein.");
+      if (res.status === 429) throw new Error("contact.errRate");
+      if (res.status === 400) throw new Error("contact.errInvalid");
+      if (!res.ok) throw new Error("contact.errServer");
       setSubmitted(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Kuch galat ho gaya. Dobara koshish karein.");
+      setError(err instanceof Error && err.message.startsWith("contact.") ? err.message : "contact.errServer");
     } finally {
       setSending(false);
     }
@@ -40,14 +44,13 @@ export default function ContactUs() {
             &#2384;
           </span>
           <span className="font-body text-xs font-semibold uppercase tracking-widest text-saffron-500">
-            Contact
+            {tr("contact.eyebrow")}
           </span>
           <h2 className="mt-1 font-heading text-3xl md:text-5xl font-semibold text-saffron-800">
-            Get in Touch
+            {tr("contact.heading")}
           </h2>
           <p className="mx-auto mt-2 max-w-md font-body text-saffron-700/80">
-            Kisi bhi jaankari, seva ya sujhaav ke liye hume sampark karein —
-            hum jald hi aapse baat karenge.
+            {tr("contact.sub")}
           </p>
         </div>
 
@@ -57,11 +60,10 @@ export default function ContactUs() {
             <div className="pointer-events-none absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-white/10" />
 
             <h3 className="font-heading text-2xl font-semibold">
-              Contact Information
+              {tr("contact.infoTitle")}
             </h3>
             <p className="mt-3 font-body text-sm text-saffron-50/90">
-              Ashram se juday sawaal, seva mein sahyog, ya satsang ki
-              jaankari ke liye neeche diye gaye madhyam se sampark karein.
+              {tr("contact.infoText")}
             </p>
 
             <ul className="mt-8 space-y-5 font-body text-sm">
@@ -70,9 +72,9 @@ export default function ContactUs() {
                   <MapPin size={16} />
                 </span>
                 <span className="pt-1.5">
-                  Shri Ram Maruti Dham, Upasana Nagar,
+                  {tr("addr.full1")}
                   <br />
-                  G.T. Road (Bypass), Varanasi, U.P. - 221106
+                  {tr("addr.full2")}
                 </span>
               </li>
               <li className="flex items-center gap-3">
@@ -91,11 +93,10 @@ export default function ContactUs() {
                   <Check size={26} />
                 </div>
                 <h3 className="mt-4 font-heading text-xl font-semibold text-saffron-800">
-                  Dhanyawad!
+                  {tr("contact.thanks")}
                 </h3>
                 <p className="mt-2 font-body text-sm text-saffron-700/80">
-                  Aapka message mil gaya hai, hum jald hi aapse sampark
-                  karenge.
+                  {tr("contact.thanksText")}
                 </p>
               </div>
             ) : (
@@ -103,20 +104,20 @@ export default function ContactUs() {
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label className="font-body text-xs font-semibold uppercase tracking-wide text-saffron-600">
-                      Full Name
+                      {tr("contact.name")}
                     </label>
                     <input
                       type="text"
                       name="name"
                       required
                       maxLength={100}
-                      placeholder="Aapka naam"
+                      placeholder={tr("contact.namePh")}
                       className="mt-2 w-full rounded-xl border border-gold-200 bg-white px-4 py-3 font-body text-sm text-saffron-900 placeholder:text-saffron-400 outline-none transition-colors focus:border-saffron-500 focus:ring-2 focus:ring-saffron-200"
                     />
                   </div>
                   <div>
                     <label className="font-body text-xs font-semibold uppercase tracking-wide text-saffron-600">
-                      Email
+                      {tr("contact.email")}
                     </label>
                     <input
                       type="email"
@@ -132,7 +133,7 @@ export default function ContactUs() {
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label className="font-body text-xs font-semibold uppercase tracking-wide text-saffron-600">
-                      Phone
+                      {tr("contact.phone")}
                     </label>
                     <input
                       type="tel"
@@ -144,13 +145,13 @@ export default function ContactUs() {
                   </div>
                   <div>
                     <label className="font-body text-xs font-semibold uppercase tracking-wide text-saffron-600">
-                      Subject
+                      {tr("contact.subject")}
                     </label>
                     <input
                       type="text"
                       name="subject"
                       maxLength={150}
-                      placeholder="Satsang, Seva, Yatra..."
+                      placeholder={tr("contact.subjectPh")}
                       className="mt-2 w-full rounded-xl border border-gold-200 bg-white px-4 py-3 font-body text-sm text-saffron-900 placeholder:text-saffron-400 outline-none transition-colors focus:border-saffron-500 focus:ring-2 focus:ring-saffron-200"
                     />
                   </div>
@@ -158,14 +159,14 @@ export default function ContactUs() {
 
                 <div>
                   <label className="font-body text-xs font-semibold uppercase tracking-wide text-saffron-600">
-                    Message
+                    {tr("contact.message")}
                   </label>
                   <textarea
                     name="message"
                     required
                     maxLength={2000}
                     rows={5}
-                    placeholder="Apna sandesh yahan likhein..."
+                    placeholder={tr("contact.messagePh")}
                     className="mt-2 w-full resize-none rounded-xl border border-gold-200 bg-white px-4 py-3 font-body text-sm text-saffron-900 placeholder:text-saffron-400 outline-none transition-colors focus:border-saffron-500 focus:ring-2 focus:ring-saffron-200"
                   />
                 </div>
@@ -182,7 +183,7 @@ export default function ContactUs() {
 
                 {error && (
                   <p role="alert" className="font-body text-sm text-red-600">
-                    {error}
+                    {tr(error as Key)}
                   </p>
                 )}
 
@@ -191,7 +192,7 @@ export default function ContactUs() {
                   disabled={sending}
                   className="w-full disabled:opacity-60 rounded-full bg-saffron-600 px-8 py-3.5 font-body text-sm font-semibold text-white shadow-md transition-colors hover:bg-saffron-700 sm:w-auto"
                 >
-                  {sending ? "Bhej rahe hain..." : "Send Message"}
+                  {sending ? tr("contact.sending") : tr("contact.send")}
                 </button>
               </form>
             )}

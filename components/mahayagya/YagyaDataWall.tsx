@@ -8,8 +8,9 @@ import Container from "../Container";
 import YagyaCard from "./YagyaCard";
 import IndiaMap from "./IndiaMap";
 import { mahaYagyaData, STATE_NAMES, type StateCode } from "@/constants/mahaYagyaData";
+import { useT } from "@/lib/i18n";
 
-const STATE_OPTIONS = Object.entries(STATE_NAMES) as [StateCode, string][];
+const STATE_OPTIONS = Object.entries(STATE_NAMES) as [StateCode, (typeof STATE_NAMES)[StateCode]][];
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,6 +19,7 @@ const YEARS = Array.from(new Set(mahaYagyaData.map((e) => e.year))).sort(
 );
 
 export default function YagyaDataWall() {
+  const tr = useT();
   const [selectedYear, setSelectedYear] = useState<number | "All">(2026);
   const [selectedState, setSelectedState] = useState<StateCode | "All">("All");
   const sectionRef = useRef<HTMLElement>(null);
@@ -104,18 +106,18 @@ export default function YagyaDataWall() {
       <Container>
         <div className="text-center">
           <h2 className="font-heading text-3xl font-semibold text-saffron-800 md:text-5xl">
-            Yagya Yatra &mdash; 2005 se Ab Tak
+            {tr("wall.heading")}
           </h2>
           <p className="mt-2 flex items-center justify-center gap-1.5 font-body text-saffron-700/80">
             <Calendar className="h-4 w-4 text-saffron-500" />
-            Saal ke hisaab se dekhiye, Swami Jagdish Das Ji ke sankalp ki poori yatra
+            {tr("wall.sub")}
           </p>
         </div>
 
         <div className="mt-6 lg:hidden">
           <label htmlFor="state-filter-mobile" className="mb-2 flex items-center justify-center gap-1.5 font-body text-xs font-semibold uppercase tracking-widest text-saffron-500">
             <MapPin className="h-3.5 w-3.5" />
-            Rajya se Filter Karein
+            {tr("wall.filter")}
           </label>
           <select
             id="state-filter-mobile"
@@ -123,10 +125,10 @@ export default function YagyaDataWall() {
             onChange={(e) => setSelectedState(e.target.value as StateCode | "All")}
             className="w-full rounded-full border border-gold-200 bg-white px-4 py-2.5 font-body text-sm text-saffron-800 outline-none focus:border-saffron-500"
           >
-            <option value="All">Sabhi Rajya</option>
+            <option value="All">{tr("wall.allStates")}</option>
             {STATE_OPTIONS.map(([code, name]) => (
               <option key={code} value={code}>
-                {name} ({stateCounts[code] ?? 0})
+                {tr(name)} ({stateCounts[code] ?? 0})
               </option>
             ))}
           </select>
@@ -136,7 +138,7 @@ export default function YagyaDataWall() {
           <div className="hidden shrink-0 lg:sticky lg:top-24 lg:block lg:w-80 xl:w-96">
             <p className="mb-3 flex items-center justify-center gap-1.5 font-body text-xs font-semibold uppercase tracking-widest text-saffron-500">
               <MapPin className="h-3.5 w-3.5" />
-              Rajya se Filter Karein
+              {tr("wall.filter")}
             </p>
             <IndiaMap
               selectedState={selectedState}
@@ -157,7 +159,7 @@ export default function YagyaDataWall() {
                       : "border border-gold-200 text-saffron-700 hover:bg-saffron-50"
                   }`}
                 >
-                  All
+                  {tr("wall.all")}
                 </button>
                 {YEARS.map((year) => (
                   <button

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Container from "./Container";
+import { useT } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,6 +26,7 @@ const PHOTOS = [
 ];
 
 export default function Gallery() {
+  const tr = useT();
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -76,17 +78,17 @@ export default function Gallery() {
         <div ref={headingRef} className="flex flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
           <div>
             <h2 className="font-heading text-3xl md:text-5xl font-semibold text-saffron-800">
-              Gallery
+              {tr("gallery.heading")}
             </h2>
             <p className="mt-2 font-body text-saffron-700/80">
-              Satsang aur yatra ki jhalkiyaan
+              {tr("gallery.sub")}
             </p>
           </div>
           <a
             href="#"
             className="mt-4 font-body text-sm font-medium text-saffron-700 hover:text-saffron-900 sm:mt-0"
           >
-            View Full Gallery &rarr;
+            {tr("gallery.viewAll")} &rarr;
           </a>
         </div>
 
@@ -98,7 +100,7 @@ export default function Gallery() {
             >
               <img
                 src={photo.src}
-                alt={`Gallery photo ${i + 1}`}
+                alt={tr("gallery.photoAlt", { n: i + 1 })}
                 className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 ${photo.position}`}
               />
             </div>

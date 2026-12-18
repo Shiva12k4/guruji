@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { INDIA_MAP_PATHS, INDIA_MAP_VIEWBOX } from "./indiaMapPaths";
 import { STATE_NAMES, type StateCode } from "@/constants/mahaYagyaData";
+import { useT } from "@/lib/i18n";
 
 const ACTIVE_IDS = new Set(Object.keys(STATE_NAMES));
 
@@ -15,10 +16,11 @@ export default function IndiaMap({
   onSelect: (state: StateCode | "All") => void;
   counts: Record<StateCode, number>;
 }) {
+  const tr = useT();
   const [hovered, setHovered] = useState<StateCode | null>(null);
 
   const displayed = hovered ?? (selectedState !== "All" ? selectedState : null);
-  const displayName = displayed ? STATE_NAMES[displayed] : "Poora Bharat";
+  const displayName = displayed ? tr(STATE_NAMES[displayed]) : tr("map.all");
   const displayCount = displayed ? counts[displayed] ?? 0 : null;
 
   return (
@@ -27,7 +29,7 @@ export default function IndiaMap({
         viewBox={INDIA_MAP_VIEWBOX}
         className="h-auto w-full max-w-none"
         role="img"
-        aria-label="India map, click a highlighted state to filter"
+        aria-label={tr("map.aria")}
       >
         <defs>
           <filter id="state-glow" x="-60%" y="-60%" width="220%" height="220%">
@@ -84,7 +86,7 @@ export default function IndiaMap({
         </p>
         {displayCount !== null && (
           <p className="font-body text-sm text-saffron-600">
-            {displayCount} Yagya
+            {tr("map.count", { n: displayCount })}
           </p>
         )}
         {selectedState !== "All" && (
@@ -93,7 +95,7 @@ export default function IndiaMap({
             onClick={() => onSelect("All")}
             className="mt-1 font-body text-xs font-medium text-saffron-500 underline hover:text-saffron-700"
           >
-            Sabhi Rajya dikhayein
+            {tr("map.showAll")}
           </button>
         )}
       </div>
