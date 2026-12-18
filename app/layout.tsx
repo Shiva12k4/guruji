@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import FloatingDonate from "@/components/FloatingDonate";
 
-const cormorant = Cormorant_Garamond({
+// Fonts are self-hosted (app/fonts) so builds never depend on fetching Google Fonts.
+const cormorant = localFont({
   variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  src: "./fonts/cormorant-garamond-latin.woff2",
+  weight: "500 700",
+  display: "swap",
 });
 
-const poppins = Poppins({
+const poppins = localFont({
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  src: [
+    { path: "./fonts/poppins-300.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/poppins-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/poppins-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/poppins-600.woff2", weight: "600", style: "normal" },
+  ],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
