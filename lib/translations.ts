@@ -161,8 +161,8 @@ export const dict = {
   "donate.eyebrow": { en: "Donate", hi: "दान" },
   "donate.howTo": { en: "How to donate", hi: "दान कैसे करें" },
   "donate.step1": {
-    en: "Transfer your donation, as you wish, to the bank account shown here.",
-    hi: "यहाँ दिए गए बैंक खाते में अपनी श्रद्धा अनुसार दान भेजें।",
+    en: "Donate as you wish by scanning the UPI QR, or by transferring to the bank account shown here.",
+    hi: "UPI QR स्कैन करके, या यहाँ दिए गए बैंक खाते में, अपनी श्रद्धा अनुसार दान भेजें।",
   },
   "donate.step2": {
     en: "Send us your name and the transaction details.",
@@ -172,6 +172,15 @@ export const dict = {
     en: "You will be given an 80G receipt.",
     hi: "आपको 80G रसीद दी जाएगी।",
   },
+  "upi.title": { en: "Scan & Donate (UPI)", hi: "स्कैन करके दान करें (UPI)" },
+  "upi.sub": {
+    en: "Scan this QR with any UPI app (Google Pay, PhonePe, Paytm, BHIM).",
+    hi: "किसी भी UPI ऐप (गूगल पे, फ़ोनपे, पेटीएम, भीम) से यह QR स्कैन करें।",
+  },
+  "upi.qrAlt": { en: "UPI QR code for donations", hi: "दान के लिए UPI QR कोड" },
+  "upi.id": { en: "UPI ID", hi: "UPI आईडी" },
+  "upi.payee": { en: "Payee name", hi: "प्राप्तकर्ता का नाम" },
+  "upi.payButton": { en: "Pay with a UPI app", hi: "UPI ऐप से दान करें" },
   "bank.title": { en: "Bank Details", hi: "बैंक विवरण" },
   "bank.accountName": { en: "Account Name", hi: "खाता नाम" },
   "bank.bank": { en: "Bank", hi: "बैंक" },

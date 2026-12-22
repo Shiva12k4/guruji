@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Container from "@/components/Container";
 import BankDetailsCard from "@/components/BankDetailsCard";
+import UpiCard from "@/components/UpiCard";
 import { useT } from "@/lib/i18n";
 
 const STEPS = ["donate.step1", "donate.step2", "donate.step3"] as const;
@@ -45,7 +46,10 @@ export default function DonateContent() {
           </div>
 
           <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2 md:items-start">
-            <BankDetailsCard />
+            <div className="flex flex-col gap-6">
+              <UpiCard />
+              <BankDetailsCard />
+            </div>
 
             <div className="rounded-2xl border border-gold-200/25 bg-white/10 p-6 text-left backdrop-blur-sm">
               <h2 className="font-heading text-2xl font-semibold text-gold-100">
