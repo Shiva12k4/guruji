@@ -172,6 +172,17 @@ export const dict = {
     en: "You will be given an 80G receipt.",
     hi: "आपको 80G रसीद दी जाएगी।",
   },
+  "donate.copy": { en: "Copy", hi: "कॉपी" },
+  "donate.copied": { en: "Copied", hi: "कॉपी हुआ" },
+  "donate.methodEyebrow": { en: "Choose how to give", hi: "दान का माध्यम चुनें" },
+  "donate.s1t": { en: "Donate", hi: "दान करें" },
+  "donate.s2t": { en: "Share details", hi: "विवरण भेजें" },
+  "donate.s3t": { en: "Get your receipt", hi: "रसीद पाएँ" },
+  "donate.help": {
+    en: "Questions about your donation or receipt? Call us.",
+    hi: "दान या रसीद के बारे में जानकारी के लिए हमें कॉल करें।",
+  },
+  "upi.apps": { en: "Works with any UPI app", hi: "किसी भी UPI ऐप से चलता है" },
   "upi.title": { en: "Scan & Donate (UPI)", hi: "स्कैन करके दान करें (UPI)" },
   "upi.sub": {
     en: "Scan this QR with any UPI app (Google Pay, PhonePe, Paytm, BHIM).",

@@ -135,3 +135,26 @@ html[lang="hi"] h3,
 html[lang="hi"] h4 {
   font-variant-numeric: lining-nums;
 }
+
+/* Gentle entrance for the Donate page cards (staggered with --d) */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.7s ease-out both;
+  animation-delay: var(--d, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none;
+  }
+}
