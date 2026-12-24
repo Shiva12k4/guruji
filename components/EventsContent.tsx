@@ -1,14 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarDays, Download, ExternalLink, Flame, Heart, MapPin, Phone } from "lucide-react";
+import { CalendarDays, Flame, Heart, MapPin, Phone } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Container from "@/components/Container";
 import { EVENTS } from "@/constants/events";
 import { useT } from "@/lib/i18n";
-
-const POSTER = "/assets/magh-mela-2027-poster.webp";
 
 export default function EventsContent() {
   const tr = useT();
@@ -81,81 +79,58 @@ export default function EventsContent() {
         </Container>
       </section>
 
-      {/* Snan dates + poster */}
+      {/* Snan dates */}
       <section className="bg-white py-14 md:py-20">
         <Container>
-          <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-10 lg:grid-cols-2">
-            <div>
+          <div className="mx-auto max-w-5xl">
+            <div className="text-center">
               <h2 className="font-heading text-3xl font-semibold text-saffron-800 md:text-4xl">
                 {tr("ev.snanTitle")}
               </h2>
-              <ol className="mt-6 space-y-3">
-                {EVENTS.map((e) => (
-                  <li
-                    key={`${e.month.en}-${e.day}`}
-                    className="flex items-center gap-4 rounded-2xl border border-gold-200 bg-gold-50/60 p-4 shadow-sm transition-colors hover:border-saffron-300"
-                  >
-                    <span className="flex h-16 w-16 flex-none flex-col items-center justify-center rounded-xl bg-saffron-600 text-white shadow-md">
-                      <span className="font-heading text-2xl font-semibold leading-none lining-nums">{e.day}</span>
-                      <span className="mt-1 font-body text-[11px] uppercase">{tr(e.month)}</span>
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="font-heading text-xl font-semibold leading-snug text-saffron-900">
-                        {tr(e.title)}
-                      </h3>
-                      <p className="mt-0.5 flex items-center gap-1 font-body text-xs text-saffron-700/80">
-                        <MapPin size={12} />
-                        {tr(e.city)} &middot; {e.year}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="mt-8 rounded-2xl bg-linear-to-br from-saffron-800 to-saffron-600 p-6 text-white shadow-xl">
-                <h3 className="flex items-center gap-2 font-heading text-2xl font-semibold text-gold-100">
-                  <Flame size={22} />
-                  {tr("ev.yagyaTitle")}
-                </h3>
-                <p className="mt-2 font-body text-sm leading-relaxed text-saffron-50/90">
-                  {tr("ev.yagyaText")}
-                </p>
-                <Link
-                  href="/donate"
-                  className="donate-pulse mt-5 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 font-body text-sm font-semibold text-saffron-800 shadow-lg ring-2 ring-gold-300/70 transition-transform hover:scale-105"
-                >
-                  <Heart size={16} className="fill-saffron-600 text-saffron-600" />
-                  {tr("nav.donate")}
-                </Link>
-              </div>
+              <div className="mx-auto mt-3 h-1 w-20 rounded-full bg-gold-400" />
             </div>
 
-            <div className="mx-auto w-full max-w-md lg:sticky lg:top-24">
-              <p className="mb-3 text-center font-body text-xs font-semibold uppercase tracking-widest text-saffron-500">
-                {tr("ev.posterTitle")}
+            <ol className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+              {EVENTS.map((e, i) => (
+                <li
+                  key={`${e.month.en}-${e.day}`}
+                  className={`group flex items-center gap-4 rounded-2xl border border-gold-200 bg-gold-50/60 p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-saffron-300 hover:shadow-lg ${
+                    i === EVENTS.length - 1 && EVENTS.length % 2 === 1 ? "md:col-span-2 md:mx-auto md:w-1/2" : ""
+                  }`}
+                >
+                  <span className="flex h-20 w-20 flex-none flex-col items-center justify-center rounded-2xl bg-linear-to-br from-saffron-700 to-saffron-500 text-white shadow-md">
+                    <span className="font-heading text-3xl font-semibold leading-none lining-nums">{e.day}</span>
+                    <span className="mt-1 font-body text-[11px] font-semibold uppercase tracking-wide">{tr(e.month)}</span>
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-heading text-xl font-semibold leading-snug text-saffron-900">
+                      {tr(e.title)}
+                    </h3>
+                    <p className="mt-1 flex items-center gap-1 font-body text-xs text-saffron-700/80">
+                      <MapPin size={12} className="flex-none" />
+                      {tr(e.city)} &middot; {e.year}
+                    </p>
+                    <p className="mt-0.5 font-body text-xs text-saffron-700/70">{tr(e.venue)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-10 rounded-3xl bg-linear-to-br from-saffron-800 to-saffron-600 p-7 text-center text-white shadow-xl md:p-10">
+              <h3 className="flex items-center justify-center gap-2 font-heading text-2xl font-semibold text-gold-100 md:text-3xl">
+                <Flame size={24} />
+                {tr("ev.yagyaTitle")}
+              </h3>
+              <p className="mx-auto mt-3 max-w-2xl font-body text-sm leading-relaxed text-saffron-50/90 md:text-base">
+                {tr("ev.yagyaText")}
               </p>
-              <a href={POSTER} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-2xl shadow-2xl ring-1 ring-gold-300/60">
-                <img src={POSTER} alt={tr("ev.posterAlt")} width={1200} height={1599} className="h-auto w-full" />
-              </a>
-              <div className="mt-4 flex items-center justify-center gap-3">
-                <a
-                  href={POSTER}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-saffron-300 px-4 py-2 font-body text-sm font-semibold text-saffron-700 hover:bg-saffron-50"
-                >
-                  <ExternalLink size={15} />
-                  {tr("ev.posterOpen")}
-                </a>
-                <a
-                  href={POSTER}
-                  download="shri-ram-maruti-dham-magh-mela-2027.webp"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-saffron-600 px-4 py-2 font-body text-sm font-semibold text-white hover:bg-saffron-700"
-                >
-                  <Download size={15} />
-                  {tr("ev.posterDownload")}
-                </a>
-              </div>
+              <Link
+                href="/donate"
+                className="donate-pulse mt-6 inline-flex items-center gap-2 rounded-full bg-white px-8 py-3 font-body text-sm font-semibold text-saffron-800 shadow-lg ring-2 ring-gold-300/70 transition-transform hover:scale-105"
+              >
+                <Heart size={16} className="fill-saffron-600 text-saffron-600" />
+                {tr("nav.donate")}
+              </Link>
             </div>
           </div>
         </Container>

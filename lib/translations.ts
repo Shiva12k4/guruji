@@ -131,13 +131,6 @@ export const dict = {
     en: "Become a partner in the Mahayagya and bhandara and receive the merit of the yagya. Support through the UPI QR or bank details on the donate page.",
     hi: "महायज्ञ एवं भंडारे के आयोजन में सहयोगी बनकर यज्ञ का पुण्य लाभ अवश्य लें। दान पृष्ठ पर दिए UPI QR या बैंक विवरण से सहयोग करें।",
   },
-  "ev.posterTitle": { en: "Magh Mela 2027 Invitation", hi: "माघ मेला 2027 आमंत्रण" },
-  "ev.posterAlt": {
-    en: "Prayagraj Magh Mela 2027 invitation poster of Shri Ram Maruti Dham Camp",
-    hi: "श्री राम मारुति धाम कैंप, प्रयागराज माघ मेला 2027 का आमंत्रण पोस्टर",
-  },
-  "ev.posterOpen": { en: "Open poster", hi: "पोस्टर खोलें" },
-  "ev.posterDownload": { en: "Download", hi: "डाउनलोड करें" },
   "events.eyebrow": { en: "Calendar", hi: "कैलेंडर" },
   "events.heading": { en: "Upcoming Events", hi: "आगामी कार्यक्रम" },
   "events.sub": {
