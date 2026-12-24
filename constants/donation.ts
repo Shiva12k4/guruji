@@ -1,12 +1,13 @@
-// Source: Form 10AC (80G approval order, 06-10-2021) and the trust's bank details sent by the client.
+// Source: Form 10AC (80G approval order, 06-10-2021). Bank account number and IFSC were read from a photo of the
+// trust's SBI cheque (Karaundi Branch, Varanasi, current a/c) sent by the client - re-confirm them with the trust.
 // NOTE: the 80G order covers AY 2022-23 to AY 2026-27. Confirm renewal with the trust before relying on the badge.
 export const TRUST_NAME = "Sri Ram Maruti Dham Trust";
 
 export const BANK_DETAILS = {
   accountName: "SRI RAM MARUTI DHAM TRUST",
   bank: "State Bank of India",
-  accountNumber: "3265213625541",
-  ifsc: "SBIN0000211",
+  accountNumber: "39494799431",
+  ifsc: "SBIN0016814",
 };
 
 export const TAX_80G = {

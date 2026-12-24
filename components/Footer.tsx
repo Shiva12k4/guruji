@@ -8,6 +8,7 @@ import { useT } from "@/lib/i18n";
 const LINKS = [
   { key: "nav.about", href: "/about" },
   { key: "nav.mahaYagya", href: "/maha-yagya" },
+  { key: "nav.events", href: "/events" },
   { key: "donate.eyebrow", href: "/donate" },
   { key: "nav.videos", href: "/videos" },
   { key: "footer.gallery", href: "/#gallery" },

@@ -106,6 +106,38 @@ export const dict = {
   "videos.play": { en: "Play: {title}", hi: "चलाएँ: {title}" },
 
   // ---- events ----
+  "nav.events": { en: "Events", hi: "कार्यक्रम" },
+  "ev.eyebrow": { en: "Upcoming Events", hi: "आगामी कार्यक्रम" },
+  "ev.title": { en: "Prayagraj Magh Mela 2027", hi: "प्रयागराज माघ मेला 2027" },
+  "ev.sub": {
+    en: "Shri Ram Maruti Dham Camp · 15 January to 20 February 2027",
+    hi: "श्री राम मारुति धाम कैंप · 15 जनवरी से 20 फरवरी 2027 तक",
+  },
+  "ev.invite": {
+    en: "You are warmly invited to the Prayagraj Magh Mela. Come, take part in the satsang and receive the blessings of Swami Jagdish Das Ji Maharaj.",
+    hi: "प्रयागराज माघ मेला में आप सादर आमंत्रित हैं। पधारिए, सत्संग में भाग लीजिए और स्वामी जगदीश दास जी महाराज का आशीर्वाद पाइए।",
+  },
+  "ev.datesLabel": { en: "Mela dates", hi: "मेला तिथियाँ" },
+  "ev.datesValue": { en: "15 Jan – 20 Feb 2027", hi: "15 जनवरी – 20 फरवरी 2027" },
+  "ev.campLabel": { en: "Camp address", hi: "कैंप का पता" },
+  "ev.campValue": {
+    en: "Triveni Lower Sangam Marg Chauraha, Khak Chauk, Sector No. 4, Prayagraj",
+    hi: "त्रिवेणी लोअर संगम मार्ग चौराहा, खाक चौक, सेक्टर नं. 4, प्रयागराज",
+  },
+  "ev.callLabel": { en: "Call us", hi: "संपर्क करें" },
+  "ev.snanTitle": { en: "Major Snan Dates", hi: "प्रमुख स्नान एवं तिथियाँ" },
+  "ev.yagyaTitle": { en: "Shri Mahalakshmi Mahayagya and Bhandara", hi: "श्री महालक्ष्मी महायज्ञ एवं भंडारा" },
+  "ev.yagyaText": {
+    en: "Become a partner in the Mahayagya and bhandara and receive the merit of the yagya. Support through the UPI QR or bank details on the donate page.",
+    hi: "महायज्ञ एवं भंडारे के आयोजन में सहयोगी बनकर यज्ञ का पुण्य लाभ अवश्य लें। दान पृष्ठ पर दिए UPI QR या बैंक विवरण से सहयोग करें।",
+  },
+  "ev.posterTitle": { en: "Magh Mela 2027 Invitation", hi: "माघ मेला 2027 आमंत्रण" },
+  "ev.posterAlt": {
+    en: "Prayagraj Magh Mela 2027 invitation poster of Shri Ram Maruti Dham Camp",
+    hi: "श्री राम मारुति धाम कैंप, प्रयागराज माघ मेला 2027 का आमंत्रण पोस्टर",
+  },
+  "ev.posterOpen": { en: "Open poster", hi: "पोस्टर खोलें" },
+  "ev.posterDownload": { en: "Download", hi: "डाउनलोड करें" },
   "events.eyebrow": { en: "Calendar", hi: "कैलेंडर" },
   "events.heading": { en: "Upcoming Events", hi: "आगामी कार्यक्रम" },
   "events.sub": {

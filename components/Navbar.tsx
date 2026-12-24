@@ -4,12 +4,13 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import LanguageToggle from "./LanguageToggle";
 import { useT } from "@/lib/i18n";
-import { Menu, X, Home, Info, Flame, Video, Heart, Phone } from "lucide-react";
+import { Menu, X, Home, Info, Flame, Video, Heart, Phone, CalendarDays } from "lucide-react";
 
 const LINKS = [
   { key: "nav.home", href: "/", icon: Home },
   { key: "nav.about", href: "/about", icon: Info },
   { key: "nav.mahaYagya", href: "/maha-yagya", icon: Flame },
+  { key: "nav.events", href: "/events", icon: CalendarDays },
   { key: "nav.videos", href: "/videos", icon: Video },
 ] as const;
 

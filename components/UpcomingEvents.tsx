@@ -4,93 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import Link from "next/link";
 import Container from "./Container";
+import { EVENTS } from "@/constants/events";
 import { useT } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const EVENTS = [
-  {
-    day: "12",
-    month: { en: "Oct", hi: "अक्टू" },
-    year: "2026",
-    time: { en: "6:00 AM – 9:00 PM", hi: "सुबह 6:00 – रात 9:00" },
-    city: { en: "Delhi", hi: "दिल्ली" },
-    venue: { en: "Hanuman Mandir, Connaught Place", hi: "हनुमान मंदिर, कनॉट प्लेस" },
-    title: { en: "Maha Rudrabhishek Puja", hi: "महा रुद्राभिषेक पूजा" },
-    photo: "/assets/event1.webp",
-  },
-  {
-    day: "26",
-    month: { en: "Oct", hi: "अक्टू" },
-    year: "2026",
-    time: { en: "5:30 PM – 8:30 PM", hi: "शाम 5:30 – रात 8:30" },
-    city: { en: "Mumbai", hi: "मुंबई" },
-    venue: { en: "Shree Ashram Hall, Andheri", hi: "श्री आश्रम हॉल, अंधेरी" },
-    title: { en: "Swami Jagdish Das Ji Satsang Sabha", hi: "स्वामी जगदीश दास जी सत्संग सभा" },
-    photo: "/assets/parmarth-niketan-ashram.webp",
-  },
-  {
-    day: "08",
-    month: { en: "Nov", hi: "नवं" },
-    year: "2026",
-    time: { en: "7:00 AM – 12:00 PM", hi: "सुबह 7:00 – दोपहर 12:00" },
-    city: { en: "Jaipur", hi: "जयपुर" },
-    venue: { en: "Birla Mandir Premises", hi: "बिड़ला मंदिर प्रांगण" },
-    title: { en: "Hanuman Chalisa Path (108 Times)", hi: "हनुमान चालीसा पाठ (108 बार)" },
-    photo: "/assets/event2.webp",
-  },
-  {
-    day: "22",
-    month: { en: "Nov", hi: "नवं" },
-    year: "2026",
-    time: { en: "4:00 PM – 9:00 PM", hi: "शाम 4:00 – रात 9:00" },
-    city: { en: "Varanasi", hi: "वाराणसी" },
-    venue: { en: "Ganga Ghat, Assi Ghat", hi: "गंगा घाट, अस्सी घाट" },
-    title: { en: "Sandhya Aarti and Bhajan Sandhya", hi: "संध्या आरती एवं भजन संध्या" },
-    photo: "/assets/event3.webp",
-  },
-  {
-    day: "05",
-    month: { en: "Dec", hi: "दिसं" },
-    year: "2026",
-    time: { en: "6:00 AM – 6:00 PM", hi: "सुबह 6:00 – शाम 6:00" },
-    city: { en: "Ayodhya", hi: "अयोध्या" },
-    venue: { en: "Ram Janmabhoomi Path", hi: "राम जन्मभूमि पथ" },
-    title: { en: "Maha Yatra and Darshan", hi: "महा यात्रा एवं दर्शन" },
-    photo: "/assets/event4.webp",
-  },
-  {
-    day: "19",
-    month: { en: "Dec", hi: "दिसं" },
-    year: "2026",
-    time: { en: "5:00 PM – 8:00 PM", hi: "शाम 5:00 – रात 8:00" },
-    city: { en: "Haridwar", hi: "हरिद्वार" },
-    venue: { en: "Har Ki Pauri", hi: "हर की पौड़ी" },
-    title: { en: "Ganga Aarti Sammelan", hi: "गंगा आरती सम्मेलन" },
-    photo: "/assets/event5.webp",
-  },
-  {
-    day: "02",
-    month: { en: "Jan", hi: "जन" },
-    year: "2027",
-    time: { en: "9:00 AM – 1:00 PM", hi: "सुबह 9:00 – दोपहर 1:00" },
-    city: { en: "Ujjain", hi: "उज्जैन" },
-    venue: { en: "Mahakaleshwar Premises", hi: "महाकालेश्वर प्रांगण" },
-    title: { en: "New Year Blessing Ceremony", hi: "नववर्ष आशीर्वाद समारोह" },
-    photo: "/assets/event6.webp",
-  },
-  {
-    day: "16",
-    month: { en: "Jan", hi: "जन" },
-    year: "2027",
-    time: { en: "6:30 PM – 9:30 PM", hi: "शाम 6:30 – रात 9:30" },
-    city: { en: "Pune", hi: "पुणे" },
-    venue: { en: "Shivaji Nagar Community Hall", hi: "शिवाजी नगर कम्युनिटी हॉल" },
-    title: { en: "Satsang and Prasad Distribution", hi: "सत्संग एवं प्रसाद वितरण" },
-    photo: "/assets/event7.webp",
-  },
-];
 
 export default function UpcomingEvents() {
   const tr = useT();
@@ -180,13 +100,13 @@ export default function UpcomingEvents() {
               {tr("events.sub")}
             </p>
           </div>
-          <a
-            href="#"
+          <Link
+            href="/events"
             className="group mt-2 flex items-center gap-1.5 font-body text-sm font-semibold text-saffron-700 hover:text-saffron-900 sm:mt-0"
           >
             {tr("events.viewAll")}
             <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
-          </a>
+          </Link>
         </div>
 
         <div ref={carouselRef} className="relative mt-10">
@@ -265,7 +185,7 @@ export default function UpcomingEvents() {
                         {tr(event.venue)}
                       </p>
                       <p className="mt-1 font-body text-xs text-gold-600">
-                        {tr(event.time)} &middot; {event.year}
+                        {tr(event.note)}
                       </p>
                     </div>
                   </div>
